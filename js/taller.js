@@ -1,10 +1,11 @@
 /* ================= TALLER ================= */
 // Pantalla de diseño para editores: chat con el asistente (que corre en el servidor), vista del borrador,
 // subida de imágenes y simulación de balance en el navegador.
-const TL={msgs:[],ui:[],busy:false,draft:null,pub:null,fac:'A',sel:null,simTxt:''};
+const TL={msgs:[],ui:[],busy:false,draft:null,pub:null,fac:'A',sel:null,simTxt:'',uso:null};
 const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-async function tallerCargar(){
+async function tallerUso(){try{const{data:s}=await ACC.sb.auth.getSession();const r=await fetch(SUPA.url+'/functions/v1/taller',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA.key,Authorization:'Bearer '+s.session?.access_token},body:JSON.stringify({solo_uso:true})});const j=await r.json();if(j.uso){TL.uso=j.uso;if(MN.scr==='taller')render()}}catch(e){}}
+async function tallerCargar(){tallerUso();
   const{data:b}=await ACC.sb.from('versiones').select('id,datos,estado').in('estado',['borrador','publicada']).order('id',{ascending:false}).limit(10);
   const draft=(b||[]).find(v=>v.estado==='borrador'),pub=(b||[]).find(v=>v.estado==='publicada');
   TL.pub=pub?.datos||null;TL.draft=draft&&(!pub||draft.id>pub.id)?draft.datos:TL.pub;
@@ -27,7 +28,7 @@ function renderTaller(){
   const J=TL.draft,mz=J?Object.values(J.mazos[TL.fac]||{}).reduce((a,b)=>a+b,0):0;
   const chat=TL.ui.map(m=>`<div class="tm ${m.r}">${m.r==='yo'?'':'<b>Asistente</b>'}${m.h}</div>`).join('')||`<div class="tm bot"><b>Asistente</b>Hola, Juanjo. Decime qué querés cambiar del juego: stats, efectos, cartas nuevas, mazos, nombres o imágenes. Lo aplico al borrador y, cuando estés conforme, me decís "publicalo".</div>`;
   return`<div class="mpage taller"><div class="tbar"><button class="mback" data-go="home"><svg viewBox="0 0 20 20"><path d="M12 3l-7 7 7 7 1.5-1.5L8 10l5.5-5.5z"/></svg>Volver</button><h2>Taller</h2>
-<span class="sp"></span><label class="btn alt tsm"><input type="file" id="tup" accept="image/*" hidden>Subir imagen</label><button class="btn alt tsm" data-a="tprobar">Probar borrador</button><button class="btn alt tsm" data-a="tsim">Simular balance</button></div>
+<span class="sp"></span>${TL.uso?`<span class="tuso" title="Cupo diario del asistente">Asistente hoy: ${TL.uso.porcentaje}%<i style="width:${TL.uso.porcentaje}%"></i></span>`:''}<label class="btn alt tsm"><input type="file" id="tup" accept="image/*" hidden>Subir imagen</label><button class="btn alt tsm" data-a="tprobar">Probar borrador</button><button class="btn alt tsm" data-a="tsim">Simular balance</button></div>
 <div class="tgrid"><section class="tchat"><div class="tlog" id="tlog">${chat}${TL.busy?`<div class="tm bot wait"><b>Asistente</b>${escH(TL.simTxt||'Pensando…')}</div>`:''}</div>
 <form class="tin" id="tform"><textarea id="tq" rows="2" placeholder="Ej: bajale 1 de costo al Flagelante y que el Peregrino descalzo tenga 2 de ataque" ${TL.busy?'disabled':''}></textarea><button class="btn" ${TL.busy?'disabled':''}>Enviar</button></form></section>
 <section class="tview"><div class="ttabs">${Object.keys(J?.facciones||F).map(f=>`<button class="opt${TL.fac===f?' on':''}" data-tfac="${f}">${escH((J?.facciones[f]?.nombre)||F[f].n)}</button>`).join('')}</div>
@@ -45,8 +46,9 @@ async function tallerLlamar(){
     const{data:s}=await ACC.sb.auth.getSession();const tok=s.session?.access_token;
     const r=await fetch(SUPA.url+'/functions/v1/taller',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA.key,Authorization:'Bearer '+tok},body:JSON.stringify({mensajes:TL.msgs})});
     const j=await r.json().catch(()=>({error:'Respuesta inválida del servidor.'}));
-    if(!r.ok||j.error){TL.ui.push({r:'bot err',h:escH(j.error||('Error '+r.status))});TL.busy=false;render();tallerScroll();return}
-    const nuevos=j.mensajes.slice(TL.msgs.length);TL.msgs=j.mensajes;
+    if(j.uso)TL.uso=j.uso;if(!r.ok||j.error){TL.ui.push({r:'bot err',h:escH(j.error||('Error '+r.status))});TL.busy=false;render();tallerScroll();return}
+    if(j.uso)TL.uso=j.uso;
+    const nuevos=j.mensajes.slice(j.desde??0);TL.msgs=j.mensajes;
     for(const m of nuevos)if(m.role==='assistant'){const t=textoDe(m.content);if(t.trim())TL.ui.push({r:'bot',h:mdLite(t)})}
     if(j.cambios?.length){TL.ui.push({r:'sys',h:'Aplicado: '+j.cambios.map(escH).join(', ')});await tallerCargar()}
     if(j.simular){const res=await simularBalance(TL.draft,j.simular.partidas);TL.msgs.push({role:'user',content:[{type:'tool_result',tool_use_id:j.simular.tool_use_id,content:JSON.stringify(res)}]});TL.ui.push({r:'sys',h:'Simulación: '+Object.entries(res.porcentaje_victorias).map(([f,p])=>escH(f)+' '+p+'%').join(' · ')});return tallerLlamar()}
@@ -57,7 +59,7 @@ async function tallerLlamar(){
 async function tallerEnviar(txt){
   txt=txt.trim().slice(0,2000);if(!txt||TL.busy)return;
   TL.ui.push({r:'yo',h:mdLite(txt)});TL.msgs.push({role:'user',content:txt});
-  if(TL.msgs.length>40){TL.msgs=TL.msgs.slice(-30);while(TL.msgs.length&&!(TL.msgs[0].role==='user'&&typeof TL.msgs[0].content==='string'))TL.msgs.shift()}
+  if(TL.msgs.length>16){TL.msgs=TL.msgs.slice(-16);while(TL.msgs.length&&!(TL.msgs[0].role==='user'&&typeof TL.msgs[0].content==='string'))TL.msgs.shift()}
   await tallerLlamar();
 }
 

@@ -384,3 +384,4 @@ clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linea
 .tdl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:0 0 10px}
 .tdl dt{color:var(--dim)}.tdl dd{margin:0}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+.tuso{position:relative;font:800 13px "Alegreya Sans";color:var(--dim);padding:0 0 6px}.tuso i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
