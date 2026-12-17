@@ -1,7 +1,7 @@
 /* ================= SECUENCIAS ANIMADAS ================= */
 const el=k=>root.querySelector(`[data-key="${k}"]`);
 const ctr=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-function shake(){const b=document.getElementById('board');if(!b)return;b.classList.remove('qk');void b.offsetWidth;b.classList.add('qk')}
+function shake(){if(!SET.shake)return;const b=document.getElementById('board');if(!b)return;b.classList.remove('qk');void b.offsetWidth;b.classList.add('qk')}
 function fxBursts(list,mode){
   list.forEach(f=>{const e=el(f.key);if(!e)return;const[x,y]=ctr(e);
     if(f.c==='p')burst(x,y,'plague');else if(f.c==='g')burst(x,y,'holy');

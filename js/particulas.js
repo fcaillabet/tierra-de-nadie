@@ -9,6 +9,7 @@ function spr(col){
 const R=(a,b)=>a+Math.random()*(b-a);
 function P(o){FX.p.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,dr:1,l:1,m:1,s:4,c:'#ffb040',k:'glow',add:true},o))}
 function burst(x,y,kind,n=1){
+  if(!SET.fx)return;
   if(RM)return;
   const ang=()=>R(0,Math.PI*2);
   if(kind==='spark')for(let i=0;i<20*n;i++){const a=ang(),v=R(150,460);P({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:300,dr:.9,l:R(.2,.45),s:R(1.5,3),c:pick(['#fff4c0','#ffc040','#ff8a20']),k:'line'})}

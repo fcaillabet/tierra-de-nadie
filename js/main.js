@@ -7,6 +7,10 @@ root.addEventListener('pointerover',e=>{
 root.addEventListener('click',async e=>{
   ainit();if(DR.swallow)return;
   const a=e.target.closest('[data-a]')?.dataset.a;
+  if(a==='set'){MN.set=1;sfx('click');render();return}
+  if(a==='setx'){if(e.target.closest('[data-stop]')&&!e.target.closest('.btn'))return;MN.set=0;sfx('click');render();return}
+  if(a==='setreset'){Object.assign(SET,{music:true,sfx:true,mv:.7,sv:1,vel:1,fx:true,shake:true,conf:false,tips:true});saveSet();applyVol();sfx('click');render();return}
+  if(e.target.closest('[data-stop]'))return;
   if(a==='mus'){setMusic(!SET.music);render();return}
   if(a==='sfx'){setSfx(!SET.sfx);render();return}
   if(a==='fs'){fullscreen();return}
@@ -27,7 +31,7 @@ root.addEventListener('click',async e=>{
     if(a==='mull')confirmMull();return;
   }
   if(G.over)return;
-  if(a==='end'){if(G.pend!=null||G.sel!=null){G.pend=null;G.sel=null;sfx('click');render()}else if(myTurn())endTurn();return}
+  if(a==='end'){if(G.pend!=null||G.sel!=null){G.pend=null;G.sel=null;sfx('click');render()}else if(myTurn()){if(SET.conf&&!nothingLeft()&&!G.ce){G.ce=1;toast('Todavía podés jugar algo. Tocá de nuevo para terminar el turno.');setTimeout(()=>{if(G)G.ce=0},2500);return}endTurn()}return}
   if(!myTurn())return;
   const hEl=e.target.closest('[data-hand]');
   if(hEl){const i=+hEl.dataset.hand;G.sel=null;
@@ -66,4 +70,9 @@ function boot(d){
     else{G.busy=false;render()}}
   else render();
 }
-fetch('data/juego.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(J=>{if(J)applyData(J)}).catch(()=>{}).finally(()=>preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})}));
+cargarJuegoPublicado().then(J=>{if(J)applyData(J)}).catch(()=>{}).finally(()=>preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})}));
+
+root.addEventListener('input',e=>{const k=e.target.dataset?.set;if(!k)return;
+  SET[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;saveSet();applyVol();
+  const v=document.getElementById('v_'+k);if(v)v.textContent=k==='vel'?'x'+SET[k]:Math.round(SET[k]*100)+'%';
+  if(['tips'].includes(k))render();});

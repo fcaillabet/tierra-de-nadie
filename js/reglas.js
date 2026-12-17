@@ -3,7 +3,7 @@ const root=document.getElementById('root');
 const hot=window.claude?.hot;
 let G=null,MN={f:'A',e:'R',d:1},PV=null;
 hot?.snapshot(()=>({G,MN}));
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/(SET.vel||1)));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const kw=(u,k)=>u.kw.includes(k);
 const pick=a=>a[Math.random()*a.length|0];

@@ -1,5 +1,5 @@
 /* ================= AUDIO ================= */
-const SET={music:true,sfx:true};
+const SET={music:true,sfx:true,mv:.7,sv:1,vel:1,fx:true,shake:true,conf:false,tips:true};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('tdn-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('tdn-set',JSON.stringify(SET))}catch(e){}};
 const A={ac:null};
@@ -8,8 +8,8 @@ function ainit(){
   try{A.ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   const ac=A.ac,comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
   A.out=ac.createGain();A.out.gain.value=.85;A.out.connect(comp);
-  A.sfx=ac.createGain();A.sfx.gain.value=SET.sfx?1:0;A.sfx.connect(A.out);
-  A.mus=ac.createGain();A.mus.gain.value=SET.music?.7:0;A.mus.connect(A.out);
+  A.sfx=ac.createGain();A.sfx.gain.value=SET.sfx?SET.sv:0;A.sfx.connect(A.out);
+  A.mus=ac.createGain();A.mus.gain.value=SET.music?SET.mv:0;A.mus.connect(A.out);
   A.rev=ac.createConvolver();const L=ac.sampleRate*3.2,ir=ac.createBuffer(2,L,ac.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
   A.rev.buffer=ir;A.rg=ac.createGain();A.rg.gain.value=.5;A.rev.connect(A.rg);A.rg.connect(A.out);
@@ -84,5 +84,6 @@ function musTick(){
     M.nt+=dur;
   }
 }
-function setMusic(on){SET.music=on;saveSet();if(A.ac)A.mus.gain.setTargetAtTime(on?.7:0,A.ac.currentTime,.3)}
-function setSfx(on){SET.sfx=on;saveSet();if(A.ac)A.sfx.gain.value=on?1:0}
+function setMusic(on){SET.music=on;saveSet();if(A.ac)A.mus.gain.setTargetAtTime(on?SET.mv:0,A.ac.currentTime,.3)}
+function setSfx(on){SET.sfx=on;saveSet();if(A.ac)A.sfx.gain.value=on?SET.sv:0}
+function applyVol(){if(!A.ac)return;A.mus.gain.setTargetAtTime(SET.music?SET.mv:0,A.ac.currentTime,.1);A.sfx.gain.value=SET.sfx?SET.sv:0}

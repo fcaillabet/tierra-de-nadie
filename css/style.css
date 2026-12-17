@@ -284,3 +284,18 @@ clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linea
 #prev{position:fixed;z-index:47;pointer-events:none;padding:7px 12px;font-weight:800;font-size:15px;line-height:1.25;color:#2a1a0c;background:linear-gradient(#f4e6c066,#c9b08088),var(--parch) center/200px;box-shadow:0 0 0 2px #a07a38,0 8px 18px #000c;white-space:nowrap}
 #prev b{color:#8a1410}
 .hqc.over .hqhp{color:#fff3b0;text-shadow:0 0 10px #ffd44a,0 2px 4px #000}
+
+.setp{width:min(820px,94vw);text-align:left}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;margin-top:14px}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr}}
+.srow{display:grid;grid-template-columns:1fr 1.1fr 3.2em;align-items:center;gap:10px;min-height:46px;font-weight:800;font-size:15px}
+.srow small{display:block;font-weight:600;font-size:12.5px;color:var(--dim)}
+.srow b{text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.srow input[type=range]{width:100%;accent-color:#c89a4a;height:24px}
+.srow.tg{grid-template-columns:1fr auto;cursor:pointer}
+.srow.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.srow.tg i{width:50px;height:24px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);background:#2a2016;position:relative;transition:background .15s}
+.srow.tg i::after{content:"";position:absolute;top:4px;left:6px;width:16px;height:16px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#7a6a52;transition:transform .15s,background .15s}
+.srow.tg input:checked+i{background:#5a1a10}
+.srow.tg input:checked+i::after{transform:translateX(22px);background:var(--gold)}
+.srow.tg input:focus-visible+i{outline:3px solid var(--gold);outline-offset:2px}

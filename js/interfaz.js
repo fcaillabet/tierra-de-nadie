@@ -47,12 +47,13 @@ ${d.t!=='ord'?`<span class="opb">${d.op}</span><b class="st at">${d.a}</b><b cla
 }
 const pips=P=>`<div class="pips">${Array.from({length:Math.min(14,Math.max(10,P.mk,P.k))},(_,i)=>`<i class="${i<P.k?(i>=P.mk?'on ex':'on'):i<P.mk?'av':''}"></i>`).join('')}</div>`;
 const IC={
+set:'<path d="M8.6 1h2.8l.5 2.4 1.6.9 2.3-.9 1.4 2.4-1.8 1.6v1.8l1.8 1.6-1.4 2.4-2.3-.9-1.6.9-.5 2.4H8.6l-.5-2.4-1.6-.9-2.3.9-1.4-2.4 1.8-1.6V7.6L2.8 6l1.4-2.4 2.3.9 1.6-.9zM10 7a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/>',
 mus:'<path d="M8 3v10.5A3 3 0 1 0 10 16V7h6V3z"/>',
 sfx:'<path d="M3 8h4l5-4v12l-5-4H3z"/><path d="M14 6q3 4 0 8M16 4q5 6 0 12" stroke="currentColor" stroke-width="1.5" fill="none"/>',
 fs:'<path d="M2 2h6v2H4v4H2zM12 2h6v6h-2V4h-4zM2 12h2v4h4v2H2zM16 12h2v6h-6v-2h4z"/>',
 menu:'<path d="M3 5h14v2H3zM3 9h14v2H3zM3 13h14v2H3z"/>'};
 const ib=(a,ic,t,off)=>`<button class="ib${off?' off':''}" data-a="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 20 20">${IC[ic]}</svg></button>`;
-const ctrls=()=>ib('mus','mus','Música',!SET.music)+ib('sfx','sfx','Efectos',!SET.sfx)+ib('fs','fs','Pantalla completa')+ib('menu','menu','Menú');
+const ctrls=()=>ib('mus','mus','Música',!SET.music)+ib('sfx','sfx','Efectos',!SET.sfx)+ib('set','set','Ajustes')+ib('fs','fs','Pantalla completa')+ib('menu','menu','Menú');
 const crest=(pl)=>{const P=G.p[pl];return`<div class="crest" style="--fc:${F[P.f].c}"><div class="emb">${sig(P.f)}</div><div><b>${F[P.f].n}</b><small>${pl===0?'Vos':'Enemigo'}</small></div></div>`};
 function nothingLeft(){
   if(!myTurn())return false;
@@ -80,7 +81,7 @@ ${G.front.u.map(u=>unitHTML(u,fo,hl)).join('')||'<span class="em">Tierra de nadi
 <div class="hand">${me.hand.map((id,i)=>handCard(id,i,myTurn()&&canPlay(0,i),G.pend===i,i>=drawFrom?' drw':'')).join('')}</div>
 </main>
 <aside id="side" style="--mc:${F[me.f].c};--ec:${F[en.f].c}"><div class="pv" id="pv"></div><div class="lg"><p class="ph" style="border:0;padding:0">Parte de guerra · Turno ${G.round}</p>${G.log.slice(0,30).map(l=>`<p class="l${l.pl??''}">${l.s}</p>`).join('')}</div></aside>
-${G.phase==='mull'?mullHTML():''}${G.over&&G.ended?overHTML():''}`;
+${G.phase==='mull'?mullHTML():''}${MN.set?setHTML():''}${G.over&&G.ended?overHTML():''}`;
   G.fx.forEach(f=>{const e=el(f.key);if(!e||f.v===0||f.v==='')return;const s=document.createElement('span');s.className='fxn'+(f.c?' '+f.c:'');s.textContent=typeof f.v==='number'?String(f.v):f.v;e.appendChild(s)});
   G.fx=[];
   if(!RM)root.querySelectorAll('#board [data-key]').forEach(e=>{const o=old[e.dataset.key];if(!o||e.classList.contains('spn')||e.classList.contains('dy'))return;const r=e.getBoundingClientRect(),dx=o[0]-r.left,dy=o[1]-r.top,m=Math.abs(dx)+Math.abs(dy);if(m>3&&m<900)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})});
@@ -97,7 +98,7 @@ function railHTML(){
 <div><b>${fo===null?'Nadie la controla':fo===0?'La controlás vos':'La tiene el enemigo'}</b><span>${G.front.u.length} de 5 unidades</span></div></div></div>
 <div><p class="ph">Fuerza en el campo</p><div class="pw"><i style="width:${a/t*100}%;background:${F[G.p[0].f].c}"></i><i style="width:${b/t*100}%;background:${F[G.p[1].f].c}"></i></div><div class="pwl"><span>Vos ${a}</span><span>${b} Enemigo</span></div></div>
 ${blk(1)}${blk(0)}
-<div class="tipw"><p class="ph">Consejo</p><div class="tip">${tipTxt()}</div></div></aside>`;
+${SET.tips?'':'<!--'}<div class="tipw"><p class="ph">Consejo</p><div class="tip">${tipTxt()}</div></div>${SET.tips?'':'-->'}</aside>`;
 }
 function tipTxt(){
   const fo=G.front.o,me=G.p[0];
@@ -133,7 +134,7 @@ function drawPV(){
   pv.innerHTML=cardFace(PV.id).replace(/<b class="st at">\d+<\/b><b class="st hp">\d+<\/b>/,u?`<b class="st at">${u.a}</b><b class="st hp">${Math.max(0,u.h)}</b>`:'$&')+`<p class="fl">«${d.fl||''}»</p>${gl}${d.t!=='ord'?'<p class="gl"><b>Operación '+d.op+':</b> lo que cuesta mover o atacar con ella.</p>':''}`;
 }
 function renderMenu(){
-  root.innerHTML=`<div class="menu"><div class="mtop">${ib('mus','mus','Música',!SET.music)}${ib('fs','fs','Pantalla completa')}</div>
+  root.innerHTML=`<div class="menu"><div class="mtop">${ib('mus','mus','Música',!SET.music)}${ib('set','set','Ajustes')}${ib('fs','fs','Pantalla completa')}</div>
 <div class="hero"><h1>Tierra de Nadie</h1><p class="tag">Ocho siglos de cruzada, atascados en el barro. Elegí tu bando, ganá la primera línea y reducí a escombros el bastión enemigo.</p></div>
 <div class="mw"><div class="mh">Tu facción</div>
 <div class="facs">${Object.keys(F).map(f=>`<button class="fac ring f${f}${MN.f===f?' on':''}" data-f="${f}" style="--fc:${F[f].c}">${art('hero'+f)}<div class="emb">${sig(f)}</div><span class="chk">Elegida</span><div class="fb"><h3>${F[f].n}</h3><p>${F[f].d}</p></div></button>`).join('')}</div>
@@ -149,7 +150,16 @@ ${MN.how?`<div class="ov" data-a="howx"><div class="how"><h2>Cómo se juega</h2>
 <li>La <b>artillería</b> ataca cualquier línea y no recibe daño de vuelta. <b>Guardia</b> protege solo a lo que tiene <b>al lado</b>, incluido el bastión: la posición importa. <b>Sigilo</b> la ignora.</li>
 <li><b>Plaga:</b> la unidad dañada queda infectada y pierde 1 de vida al empezar cada turno de su dueño.</li>
 <li>Atajos: <b>Espacio</b> termina el turno, <b>Esc</b> cancela.</li></ul><div class="ctr"><button class="btn" data-a="howx">Entendido</button></div></div></div>`:''}
-<p class="fan">Juego fan sin fines comerciales, inspirado en el universo de Trench Crusade. Arte generado con Gemini. Música y sonido generados en vivo.</p></div></div>`;
+${MN.set?setHTML():''}<p class="fan">Juego fan sin fines comerciales, inspirado en el universo de Trench Crusade. Arte generado con Gemini. Música y sonido generados en vivo.</p></div></div>`;
+}
+function setHTML(){
+  const sl=(k,l,min,max,st,fmt)=>`<label class="srow"><span>${l}</span><input type="range" id="s_${k}" data-set="${k}" min="${min}" max="${max}" step="${st}" value="${SET[k]}"><b id="v_${k}">${fmt(SET[k])}</b></label>`;
+  const tg=(k,l,d)=>`<label class="srow tg"><span>${l}<small>${d}</small></span><input type="checkbox" id="s_${k}" data-set="${k}" ${SET[k]?'checked':''}><i></i></label>`;
+  const pc=v=>Math.round(v*100)+'%';
+  return`<div class="ov" data-a="setx"><div class="pan ring setp" data-stop="1"><h2>Ajustes</h2>
+<div class="sgrid"><div><p class="ph">Sonido</p>${tg('music','Música','Canto llano y tambores')}${sl('mv','Volumen de música',0,1,.05,pc)}${tg('sfx','Efectos de sonido','Disparos, explosiones, cartas')}${sl('sv','Volumen de efectos',0,1,.05,pc)}</div>
+<div><p class="ph">Juego</p>${sl('vel','Velocidad de animaciones',.5,2.5,.25,v=>'x'+v)}${tg('fx','Partículas','Chispas, humo y explosiones')}${tg('shake','Temblor de pantalla','Cuando cae un golpe fuerte')}${tg('conf','Confirmar fin de turno','Si todavía podés jugar algo')}${tg('tips','Consejos','El panel de consejos de la izquierda')}</div></div>
+<div class="ctr"><button class="btn alt" data-a="setreset">Restablecer</button><button class="btn" data-a="setx">Listo</button></div></div></div>`;
 }
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 async function fullscreen(){
