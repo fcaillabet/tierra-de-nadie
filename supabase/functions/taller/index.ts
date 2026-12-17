@@ -123,11 +123,15 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return res({ error: "Método no permitido" }, 405);
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  // Clave secreta nueva (SUPABASE_SECRET_KEYS); la vieja service_role queda solo como respaldo
+  let secreta = "";
+  try { const ks = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); secreta = ks.default ?? Object.values(ks)[0] ?? ""; } catch { /* sin claves nuevas */ }
+  const admin = createClient(url, secreta || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return res({ error: "Tenés que iniciar sesión." }, 401);
-  const { data: perfil } = await admin.from("perfiles").select("es_editor").eq("id", u.user.id).maybeSingle();
+  const { data: perfil, error: errPerfil } = await admin.from("perfiles").select("es_editor").eq("id", u.user.id).maybeSingle();
+  if (errPerfil) return res({ error: "El servidor no pudo leer tu perfil. Avisale a Felipe." }, 500);
   if (!perfil?.es_editor) return res({ error: "Tu cuenta no tiene permiso de editor." }, 403);
 
   const key = Deno.env.get("ANTHROPIC_API_KEY");
