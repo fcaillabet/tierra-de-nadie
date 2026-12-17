@@ -8,6 +8,13 @@ const IMG={};
 for(const f in SHEETS)SHEETS[f].forEach((row,si)=>row.forEach((id,ci)=>{IMG[id]=`art/${f}${si+1}_${ci+1}.webp`}));
 Object.assign(IMG,{e1:'art/X1_2.webp',e2:'art/X1_1.webp',e3:'art/X1_3.webp',e4:'art/X1_4.webp',e5:'art/X1_5.webp',e6:'art/X1_6.webp',e7:'art/X1_7.webp',e8:'art/X1_8.webp'});
 Object.assign(IMG,{a12:'art/A2_8.webp',pe2:'art/A1_3.webp',pe1:'art/P1_1.webp',pe3:'art/P1_2.webp',pe4:'art/P1_3.webp',pe5:'art/P1_4.webp',pe6:'art/P1_5.webp',pe7:'art/P1_6.webp',pe8:'art/P1_7.webp',pe9:'art/P1_8.webp',pe10:'art/P1_9.webp',f1:'art/P2_1.webp',f2:'art/P2_2.webp',f3:'art/P2_3.webp',f4:'art/P2_4.webp',f5:'art/P2_5.webp',hqP:'art/P2_6.webp',pe11:'art/P2_7.webp',pe12:'art/P2_8.webp',heroP:'art/P2_9.webp'});delete IMG.a3;
+/* Datos editables: data/juego.json (y, más adelante, la versión publicada desde el Taller) */
+function applyData(J){
+  for(const k of Object.keys(F))delete F[k];for(const k of Object.keys(DEF))delete DEF[k];for(const k of Object.keys(DECK))delete DECK[k];
+  for(const[k,f]of Object.entries(J.facciones)){F[k]={n:f.nombre,d:f.descripcion,c:f.color};HQN[k]=f.bastion;IMG['hq'+k]=f.img_bastion;IMG['hero'+k]=f.img_portada}
+  for(const[id,c]of Object.entries(J.cartas)){const{img,...d}=c;DEF[id]=d;if(img)IMG[id]=img}
+  Object.assign(DECK,JSON.parse(JSON.stringify(J.mazos)));
+}
 const art=id=>`<div class="ci" style="background-image:url(${IMG[id]})"></div>`;
 const HQN={A:'Catedral-bastión',H:'Ciudadela de hueso',S:'Fortaleza de bronce',G:'Catedral podrida',P:'Santuario errante'};
 function preload(done){

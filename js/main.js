@@ -66,4 +66,4 @@ function boot(d){
     else{G.busy=false;render()}}
   else render();
 }
-preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})});
+fetch('data/juego.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(J=>{if(J)applyData(J)}).catch(()=>{}).finally(()=>preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})}));
