@@ -118,6 +118,7 @@ async function endTurn(){
 }
 async function endGame(){
   if(G.ended)return;G.ended=true;G.busy=true;
+  try{const r=JSON.parse(localStorage.getItem('tdn-rec')||'{}');r[G.over==='win'?'w':'l']=(r[G.over==='win'?'w':'l']||0)+1;localStorage.setItem('tdn-rec',JSON.stringify(r))}catch(e){}
   const e=el('hq'+(G.over==='win'?1:0));if(e){const[x,y]=ctr(e);for(let i=0;i<4;i++){burst(x+R(-40,40),y+R(-40,40),'boom',1.3);sfx('hq');shake();await sleep(260)}}
   await sleep(500);sfx(G.over==='win'?'win':'lose');render();
 }

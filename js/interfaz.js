@@ -133,14 +133,36 @@ function drawPV(){
   const gl=ks.map(k=>`<p class="gl"><b>${KW[k][0]}:</b> ${KW[k][1]}</p>`).join('')+(d.t==='art'?'<p class="gl"><b>Distancia:</b> ataca cualquier línea y no recibe daño de vuelta.</p>':'')+(u&&u.inf?'<p class="gl"><b>Infectada:</b> pierde 1 de vida al inicio de cada turno de su dueño.</p>':'');
   pv.innerHTML=cardFace(PV.id).replace(/<b class="st at">\d+<\/b><b class="st hp">\d+<\/b>/,u?`<b class="st at">${u.a}</b><b class="st hp">${Math.max(0,u.h)}</b>`:'$&')+`<p class="fl">«${d.fl||''}»</p>${gl}${d.t!=='ord'?'<p class="gl"><b>Operación '+d.op+':</b> lo que cuesta mover o atacar con ella.</p>':''}`;
 }
+function rec(){try{return JSON.parse(localStorage.getItem('tdn-rec')||'{}')}catch(e){return{}}}
 function renderMenu(){
-  root.innerHTML=`<div class="menu"><div class="mtop">${ib('mus','mus','Música',!SET.music)}${ib('set','set','Ajustes')}${ib('fs','fs','Pantalla completa')}</div>
-<div class="hero"><h1>Tierra de Nadie</h1><p class="tag">Ocho siglos de cruzada, atascados en el barro. Elegí tu bando, ganá la primera línea y reducí a escombros el bastión enemigo.</p></div>
-<div class="mw"><div class="mh">Tu facción</div>
+  const scr=MN.scr||'home',r=rec(),w=r.w||0,l=r.l||0;
+  const back=`<button class="mback" data-go="${scr==='ia'?'modo':'home'}"><svg viewBox="0 0 20 20"><path d="M12 3l-7 7 7 7 1.5-1.5L8 10l5.5-5.5z"/></svg>Volver</button>`;
+  let body='';
+  if(scr==='home'){
+    const it=(go,t,d,dis)=>`<button class="mi${dis?' dis':''}" ${dis?'data-soon="1"':`data-go="${go}"`}><b>${t}</b><small>${d}</small>${dis?'<em>Próximamente</em>':''}</button>`;
+    body=`<div class="home"><div class="hl">
+<h1>Tierra de Nadie</h1><p class="tag">Ocho siglos de cruzada, atascados en el barro.</p>
+<nav class="mnav"><button class="mplay" data-go="modo">Jugar</button>
+${it('','Mazos','Armá tu propio mazo',1)}${it('','Taller','Diseño del juego (editores)',1)}
+${it('how','Cómo se juega','Reglas en un minuto')}${it('set','Ajustes','Sonido, velocidad y efectos')}</nav></div>
+<aside class="hr"><div class="prof"><div class="pav">${sig(MN.f)}</div><div><b>Invitado</b><small>Las cuentas llegan con el juego online</small></div></div>
+<div class="rcd"><p class="ph">Tu campaña</p><div class="rgrid"><span><b>${w}</b>Victorias</span><span><b>${l}</b>Derrotas</span><span><b>${w+l?Math.round(w/(w+l)*100):0}%</b>Efectividad</span></div></div>
+<div class="news"><p class="ph">Novedades del frente</p><ul><li><b>Peregrinos de la Trinchera:</b> la quinta facción. Sus mártires fortalecen a los de al lado.</li><li><b>Arrastrá y soltá</b> las cartas donde quieras, con vista previa.</li><li><b>Guardia</b> ahora protege solo lo que tiene al lado.</li><li>Cartas de <b>economía</b> en todas las facciones.</li></ul></div></aside></div>`;
+  }else if(scr==='modo'){
+    const md=(go,img,t,d,dis)=>`<button class="mode ring${dis?' dis':''}" ${dis?'data-soon="1"':`data-go="${go}"`}>${art(img)}<div class="mb"><h3>${t}</h3><p>${d}</p>${dis?'<em>Próximamente</em>':''}</div></button>`;
+    body=`<div class="mpage">${back}<h2 class="mt">Elegí cómo jugar</h2><div class="modes">
+${md('ia','heroA','Contra la IA','Elegí facción, rival y dificultad. Ideal para aprender y probar estrategias.')}
+${md('','heroH','Online','Enfrentate a otros jugadores y subí en el ranking semanal e histórico.',1)}
+${md('','heroP','Desafío diario','Una batalla con reglas especiales, distinta cada día.',1)}</div></div>`;
+  }else{
+    body=`<div class="mpage">${back}<h2 class="mt">Contra la IA</h2><div class="mw2"><div class="mh">Tu facción</div>
 <div class="facs">${Object.keys(F).map(f=>`<button class="fac ring f${f}${MN.f===f?' on':''}" data-f="${f}" style="--fc:${F[f].c}">${art('hero'+f)}<div class="emb">${sig(f)}</div><span class="chk">Elegida</span><div class="fb"><h3>${F[f].n}</h3><p>${F[f].d}</p></div></button>`).join('')}</div>
 <div class="orow"><div><div class="mh">Rival</div><div class="opts"><button class="opt${MN.e==='R'?' on':''}" data-e="R">Al azar</button>${Object.keys(F).filter(f=>f!==MN.f).map(f=>`<button class="opt${MN.e===f?' on':''}" data-e="${f}">${F[f].n}</button>`).join('')}</div>
 </div><div><div class="mh">Dificultad · ${DIFF[MN.d][1]}</div><div class="opts">${DIFF.map((d,i)=>`<button class="opt${MN.d===i?' on':''}" data-d="${i}" title="${d[1]}">${d[0]}</button>`).join('')}</div></div></div>
-<div class="ctr"><button class="btn" data-a="start">A la guerra</button><button class="btn alt" data-a="how">Cómo se juega</button></div>
+<div class="ctr"><button class="btn" data-a="start">A la guerra</button></div></div></div>`;
+  }
+  root.innerHTML=`<div class="menu s-${scr}"><div class="mtop">${ib('mus','mus','Música',!SET.music)}${ib('set','set','Ajustes')}${ib('fs','fs','Pantalla completa')}</div>
+${body}
 ${MN.how?`<div class="ov" data-a="howx"><div class="how"><h2>Cómo se juega</h2><ul>
 <li>Tu <b>bastión</b> es la carta grande de tu retaguardia. Si llega a 0, perdés. Las curas pueden subirlo por encima de 20.</li>
 <li>Cada turno ganás 1 de <b>suministro</b> máximo, hasta 10. Las cartas cuestan suministros, y mover o atacar con una unidad cuesta su <b>operación</b> (el círculo dorado).</li>
@@ -150,7 +172,7 @@ ${MN.how?`<div class="ov" data-a="howx"><div class="how"><h2>Cómo se juega</h2>
 <li>La <b>artillería</b> ataca cualquier línea y no recibe daño de vuelta. <b>Guardia</b> protege solo a lo que tiene <b>al lado</b>, incluido el bastión: la posición importa. <b>Sigilo</b> la ignora.</li>
 <li><b>Plaga:</b> la unidad dañada queda infectada y pierde 1 de vida al empezar cada turno de su dueño.</li>
 <li>Atajos: <b>Espacio</b> termina el turno, <b>Esc</b> cancela.</li></ul><div class="ctr"><button class="btn" data-a="howx">Entendido</button></div></div></div>`:''}
-${MN.set?setHTML():''}<p class="fan">Juego fan sin fines comerciales, inspirado en el universo de Trench Crusade. Arte generado con Gemini. Música y sonido generados en vivo.</p></div></div>`;
+${MN.set?setHTML():''}<p class="fan">Juego fan sin fines comerciales, inspirado en el universo de Trench Crusade. Arte generado con Gemini. Música y sonido generados en vivo.</p></div>`;
 }
 function setHTML(){
   const sl=(k,l,min,max,st,fmt)=>`<label class="srow"><span>${l}</span><input type="range" id="s_${k}" data-set="${k}" min="${min}" max="${max}" step="${st}" value="${SET[k]}"><b id="v_${k}">${fmt(SET[k])}</b></label>`;

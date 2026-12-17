@@ -14,12 +14,17 @@ root.addEventListener('click',async e=>{
   if(a==='mus'){setMusic(!SET.music);render();return}
   if(a==='sfx'){setSfx(!SET.sfx);render();return}
   if(a==='fs'){fullscreen();return}
-  if(a==='menu'||a==='menu2'){sfx('click');if(a==='menu'&&G&&!G.over&&G.phase==='play'){if(!G.qm){G.qm=1;toast('Tocá Menú otra vez para abandonar la partida.');setTimeout(()=>{if(G)G.qm=0},2500);return}}G=null;PV=null;render();return}
+  if(a==='menu'||a==='menu2'){sfx('click');if(a==='menu'&&G&&!G.over&&G.phase==='play'){if(!G.qm){G.qm=1;toast('Tocá Menú otra vez para abandonar la partida.');setTimeout(()=>{if(G)G.qm=0},2500);return}}G=null;PV=null;MN.scr=MN.scr==='ia'?'ia':'home';render();return}
   if(!G){
     const f=e.target.closest('[data-f]'),en=e.target.closest('[data-e]'),df=e.target.closest('[data-d]');
     if(f){MN.f=f.dataset.f;if(MN.e===MN.f)MN.e='R';sfx('click');render();return}
     if(en){MN.e=en.dataset.e;sfx('click');render();return}
     if(df){MN.d=+df.dataset.d;sfx('click');render();return}
+    const go=e.target.closest('[data-go]')?.dataset.go;
+    if(e.target.closest('[data-soon]')){sfx('click');toast('Estamos trabajando en eso. Llega con el juego online.');return}
+    if(go==='how'){MN.how=1;sfx('click');render();return}
+    if(go==='set'){MN.set=1;sfx('click');render();return}
+    if(go){MN.scr=go;sfx(go==='home'?'click':'draw');render();return}
     if(a==='how'){MN.how=1;sfx('click');render();return}
     if(a==='howx'){MN.how=0;sfx('click');render();return}
     if(a==='start'){sfx('bell');newGame()}
