@@ -1,0 +1,286 @@
+:root{color-scheme:dark;--bone:#ecdfc3;--dim:#a99878;--line:#5a4630;--blood:#c01a1f;--gold:#dcb050;--ch:min(15.5vh,188px,21vw);--cw:calc(var(--ch)*.72);--hh:min(24vh,250px,36vw);--hw:calc(var(--hh)*.72);
+--iron:url(../art/UI_2.webp);--parch:url(../art/UI_1.webp);--wood:url(../art/UI_3.webp);--stone:url(../art/UI_5.webp);--leather:url(../art/UI_6.webp);--brass:url(../art/UI_7.webp);--cloth:url(../art/UI_8.webp);--back:url(../art/UI_9.webp)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0907;color:var(--bone);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"UnifrakturCook",serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--rw,3px);background:var(--brass) center/180px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;filter:brightness(1.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+#root{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;grid-template-columns:240px minmax(0,1fr) 290px}
+#root:has(.menu){display:block}
+@media(max-width:1350px){#root{grid-template-columns:minmax(0,1fr) 280px}#rail{display:none!important}}
+@media(max-width:1000px){#root{grid-template-columns:minmax(0,1fr)}#side{display:none!important}}
+#board{position:relative;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto calc(var(--hh)*.66);
+background:radial-gradient(ellipse at 50% 50%,#0000 40%,#000a 100%),url(../art/bg.webp) center/cover #1a140e}
+#board.qk{animation:qk .45s}
+@keyframes qk{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.lane{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:min(1.1vh,12px);padding:6px 12px}
+.lane .em{color:#d8c8a8;font-size:15px;font-style:italic;text-shadow:0 2px 4px #000;opacity:.7}
+.front{position:relative;z-index:1;margin:0 18px;padding:12px 10px;border-radius:12px;min-height:calc(var(--ch) + 26px);display:flex;justify-content:center;align-items:center;gap:min(1.1vh,12px);
+background:linear-gradient(90deg,#0000,#0000004d 10%,#0000004d 90%,#0000);transition:box-shadow .25s,background .25s}
+.front::before{content:"";position:absolute;inset:0;border-radius:12px;border:2px dashed #ecdfc333;pointer-events:none}
+.front.oA{background:linear-gradient(90deg,#0000,#dcb05022 15%,#dcb05022 85%,#0000)}
+.front.oH{background:linear-gradient(90deg,#0000,#c01a1f2a 15%,#c01a1f2a 85%,#0000)}
+.front.oS{background:linear-gradient(90deg,#0000,#3f88b02a 15%,#3f88b02a 85%,#0000)}
+.front.oG{background:linear-gradient(90deg,#0000,#9ab83a26 15%,#9ab83a26 85%,#0000)}
+.front.oP{background:linear-gradient(90deg,#0000,#e6dcc222 15%,#e6dcc222 85%,#0000)}
+.front.mv{box-shadow:0 0 0 3px var(--gold),0 0 40px #dcb05088;cursor:pointer}
+.front.mv::after{content:"Avanzar aquí";position:absolute;left:50%;top:50%;translate:-50% -50%;padding:6px 18px;border-radius:6px;font:900 22px "Alegreya SC";color:#fff3cf;background:#000a;text-shadow:0 2px 6px #000;pointer-events:none;animation:pulse 1s infinite}
+.ftag{position:absolute;left:16px;top:-12px;padding:2px 12px;border-radius:4px;font:900 12px "Alegreya SC";color:var(--bone);background:linear-gradient(#000b,#000b),var(--leather) center/160px;box-shadow:0 2px 6px #000;z-index:2}
+.ftag b{color:var(--fc,var(--gold))}
+@keyframes pulse{50%{opacity:.6}}
+
+
+.bar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:6px 14px;background:linear-gradient(#000000b0,#000000c8),var(--iron) center/340px;box-shadow:0 4px 20px #000c}
+.bar.e{border-bottom:2px solid #6a5434}.bar.m{border-top:2px solid #6a5434}
+.crest{display:flex;align-items:center;gap:10px}
+.crest .emb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:#000;border:2px solid var(--fc);box-shadow:0 0 14px var(--fc)}
+.crest .emb svg{width:24px;height:24px;fill:var(--fc)}
+.crest b{display:block;font:900 15px "Alegreya SC";line-height:1.05}
+.crest small{color:var(--dim);font-size:13px}
+.res{display:flex;flex-direction:column;align-items:center;gap:3px}
+.res .v{font-weight:900;font-size:20px;color:var(--gold);line-height:1;text-shadow:0 2px 4px #000}
+.res .v small{color:var(--dim);font-size:14px}
+.res .l{font:900 11px "Alegreya SC";color:var(--dim)}
+.pips{display:flex;gap:3px}
+.pips i{width:11px;height:16px;clip-path:polygon(50% 0,100% 30%,100% 70%,50% 100%,0 70%,0 30%);background:#1b150f}
+.pips i.av{background:#4a3a28}.pips i.ex{background:linear-gradient(#b8f0ff,#2a8ac0)!important;filter:drop-shadow(0 0 3px #6ad0ff)}.pips i.on{background:linear-gradient(#fff0b0,#c48a22);filter:drop-shadow(0 0 3px #ffc84a)}
+.backs{display:flex;padding-left:12px}
+.backs i{width:28px;height:39px;border-radius:4px;margin-left:-14px;background:var(--back) center/cover;box-shadow:0 2px 5px #000;border:1px solid #000}
+.deck{position:relative;width:38px;height:52px;border-radius:5px;background:var(--back) center/cover;box-shadow:2px 2px 0 #2a2018,4px 4px 0 #1a140e,0 4px 10px #000;flex:none}
+.deck b{position:absolute;inset:auto 0 -2px;text-align:center;font-weight:900;font-size:14px;text-shadow:0 0 4px #000,0 0 4px #000}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(#0008,#000a),var(--leather) center/120px;border:1px solid #7a6040;color:var(--bone)}
+.ib:hover{filter:brightness(1.3)}.ib.off{opacity:.4}
+.ib svg{width:20px;height:20px;fill:currentColor}
+.endb{position:relative;min-width:168px;height:54px;padding:0 24px;font:900 18px "Alegreya SC";color:#fff;text-shadow:0 2px 3px #000;background:linear-gradient(#ff40301a,#0006),var(--cloth) center/220px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:filter .15s}
+.endb::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 0 0 2px #e8c070;pointer-events:none}
+.endb:hover{filter:brightness(1.2)}
+.endb.go{animation:glow 1.1s infinite}
+.endb:disabled{filter:grayscale(.85) brightness(.6);cursor:default;animation:none}
+@keyframes glow{50%{filter:brightness(1.45) drop-shadow(0 0 12px #ff4a3a)}}
+@media(max-width:760px){.crest b,.crest small,.backs,.res .l{display:none}.endb{min-width:112px;font-size:15px}.deck{display:none}}
+
+
+.cd{position:relative;flex:none;border-radius:10px;background:#120d09;box-shadow:0 6px 14px #000c;transition:transform .16s,box-shadow .16s,filter .2s}
+.fA{--fc:#e0b450}.fH{--fc:#e0282e}.fS{--fc:#4aa6d0}.fG{--fc:#9cc23a}.fP{--fc:#e6dcc2}
+.ci{position:absolute;inset:0;border-radius:inherit;background:center 28%/cover no-repeat #1a140e}
+.u{width:var(--cw);height:var(--ch)}
+.u .nb{position:absolute;left:0;right:0;bottom:0;padding:14px calc(var(--ch)*.15) 9px;border-radius:0 0 10px 10px;text-align:center;font:900 clamp(9px,calc(var(--ch)*.075),13px)/1.05 "Alegreya Sans";color:#f4e8cc;text-shadow:0 1px 2px #000,0 0 6px #000;background:linear-gradient(#0000,#000d 45%);z-index:2}
+.u .nb::before{content:"";position:absolute;left:18%;right:18%;top:10px;height:2px;background:var(--fc);opacity:.8}
+.st{position:absolute;bottom:-9px;width:calc(var(--ch)*.24);height:calc(var(--ch)*.24);min-width:24px;min-height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,calc(var(--ch)*.13),21px);color:#fff;text-shadow:0 1px 2px #000;z-index:5;box-shadow:0 0 0 2px #2a1d0f,0 0 0 4px #c89a4a,0 3px 8px #000}
+.at{left:-9px;background:radial-gradient(circle at 35% 30%,#ff5a40,#7a0c0c)}
+.hp{right:-9px;background:radial-gradient(circle at 35% 30%,#7ab85a,#1f3a14)}
+.hp.hurt{background:radial-gradient(circle at 35% 30%,#ff9a3a,#8a2a06)}
+.st.up{box-shadow:0 0 0 2px #2a1d0f,0 0 0 4px #ffe48a,0 0 12px #ffd44a}
+.opb{position:absolute;top:-8px;left:-8px;min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:#0d0a07;box-shadow:0 0 0 2px #c89a4a;color:var(--gold);font-weight:900;font-size:13px;display:grid;place-items:center;z-index:5}
+.arb{position:absolute;top:-8px;right:-8px;min-width:23px;height:23px;padding:0 4px;clip-path:polygon(50% 0,100% 20%,100% 65%,50% 100%,0 65%,0 20%);background:linear-gradient(#c8d0d8,#4a5560);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center;z-index:5;text-shadow:0 1px 1px #000}
+.kws{position:absolute;left:0;right:0;bottom:calc(var(--ch)*.24);display:flex;justify-content:center;gap:3px;z-index:4}
+.kws i{width:20px;height:20px;border-radius:50%;background:#0d0a07;box-shadow:0 0 0 1.5px var(--fc);display:grid;place-items:center}
+.kws svg{width:11px;height:11px;fill:#f4d88a}
+.u.inf .ci{filter:sepia(.4) hue-rotate(45deg) saturate(1.3) brightness(.85)}
+.u.inf::after{content:"";position:absolute;inset:0;border-radius:10px;background:radial-gradient(circle at 50% 70%,#9cd03a55,#0000 70%);z-index:2;pointer-events:none;animation:pulse 1.6s infinite}
+.u.rdy{box-shadow:0 0 0 2px #ffe08a,0 0 22px #ffcf5acc;cursor:pointer;animation:bob 2.2s ease-in-out infinite}
+.u.rdy:hover{transform:translateY(-6px) scale(1.04);animation:none}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.u.sel{transform:translateY(-10px) scale(1.07);box-shadow:0 0 0 3px #fff,0 0 30px var(--gold);z-index:6;animation:none}
+.tgt{box-shadow:0 0 0 3px var(--blood),0 0 28px #ff2b2b!important;cursor:crosshair;animation:pulse .9s infinite}
+.u.dn .ci,.u.dn .nb{filter:brightness(.55) saturate(.6)}
+.u.sk .ci{filter:grayscale(.75) brightness(.7)}
+.u.sk::after{content:"zZ";position:absolute;top:8px;right:10px;font:900 13px "Alegreya Sans";color:#cfe2ff;text-shadow:0 0 4px #000;z-index:4;opacity:.8}
+.u.shk,.hqc.shk{animation:shk .38s}
+.u.dy{animation:die .6s forwards}
+.u.spn{animation:spn .5s cubic-bezier(.2,1.5,.5,1)}
+@keyframes shk{20%{transform:translateX(-6px) rotate(-3deg)}45%{transform:translateX(6px) rotate(3deg)}70%{transform:translateX(-3px)}}
+@keyframes die{30%{transform:scale(1.06);filter:brightness(2) sepia(1)}100%{transform:translateY(24px) rotate(-12deg) scale(.7);opacity:0;filter:grayscale(1) brightness(.3)}}
+@keyframes spn{0%{transform:translateY(-60px) scale(1.4);opacity:0}60%{opacity:1}}
+.fxn{position:absolute;left:50%;top:32%;transform:translateX(-50%);font:900 36px "Alegreya Sans";color:#ff4a3a;-webkit-text-stroke:2px #000;paint-order:stroke;pointer-events:none;animation:rise 1.15s forwards;z-index:9;white-space:nowrap}
+.fxn.g{color:#b8ff8a;font-size:24px}.fxn.p{color:#c6ff4a;font-size:22px}
+@keyframes rise{0%{transform:translate(-50%,8px) scale(.5)}20%{transform:translate(-50%,-8px) scale(1.3)}100%{transform:translate(-50%,-60px);opacity:0}}
+
+
+.hqc{width:calc(var(--cw)*1.22);height:calc(var(--ch)*1.06);margin-inline:min(.8vh,10px)}
+.hqc .ci{background-position:center 40%}
+.hqc .hqn{position:absolute;left:0;right:0;top:0;padding:5px 4px 14px;border-radius:10px 10px 0 0;text-align:center;font:900 clamp(10px,calc(var(--ch)*.07),13px) "Alegreya SC";color:#f4e8cc;background:linear-gradient(#000d 40%,#0000);text-shadow:0 1px 2px #000;z-index:2}
+.hqhp{position:absolute;left:50%;bottom:-14px;translate:-50% 0;width:calc(var(--ch)*.42);height:calc(var(--ch)*.42);min-width:46px;min-height:46px;display:grid;place-items:center;z-index:5;
+clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linear-gradient(#0008,#000a),var(--iron) center/120px;font:900 clamp(18px,calc(var(--ch)*.2),32px) "Alegreya Sans";color:#fff;text-shadow:0 2px 4px #000}
+.hqhp::before{content:"";position:absolute;inset:3px;clip-path:inherit;border:0;background:radial-gradient(circle at 50% 35%,#c01a1f,#4a0606);z-index:-1}
+.hqc.low .hqhp{color:#ffd0c0;animation:pulse .8s infinite}
+.hqc .bar2{position:absolute;left:8px;right:8px;bottom:calc(var(--ch)*.32);height:6px;border-radius:3px;background:#000b;z-index:3;overflow:hidden}
+.hqc .bar2 i{display:block;height:100%;background:linear-gradient(90deg,#8a0f12,#ff5a3a);transition:width .5s}
+.hqc.burn::after{content:"";position:absolute;inset:0;border-radius:10px;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 30% 100%,#ff7a1a88,#0000 55%),radial-gradient(ellipse at 75% 100%,#ffb02a77,#0000 50%);animation:flick .35s infinite alternate}
+@keyframes flick{to{opacity:.55;transform:scaleY(1.04)}}
+.hqc.tgt{animation:pulse .9s infinite}
+
+
+.hand{position:relative;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:8px}
+.hc{width:var(--hw);height:var(--hh);transform-origin:50% 120%;cursor:not-allowed}
+.hc .ci{bottom:auto;height:54%;border-radius:10px 10px 0 0;background-position:center 30%}
+.hc .nb{position:absolute;left:0;right:0;top:50%;padding:4px 6px;text-align:center;font:900 clamp(11px,calc(var(--hh)*.06),15px)/1.05 "Alegreya Sans";color:#f4e8cc;background:linear-gradient(#000a,#000c),var(--leather) center/160px;box-shadow:0 2px 0 var(--fc);z-index:2;text-shadow:0 1px 2px #000}
+.hc .tb{position:absolute;left:0;right:0;bottom:0;top:calc(50% + clamp(18px,calc(var(--hh)*.09),26px));border-radius:0 0 10px 10px;background:linear-gradient(#f4e6c055,#c9b08088),var(--parch) center/200px;color:#2a1a0c;padding:4px 8px 12px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.hc .tl{font:900 clamp(9px,calc(var(--hh)*.042),12px) "Alegreya SC";opacity:.7}
+.hc .tx{font-size:clamp(10px,calc(var(--hh)*.05),13px);line-height:1.15;text-align:center;font-weight:700}
+.tx b{color:#8a1410}
+.hc.ok{cursor:pointer}
+.hc.ok .glw{position:absolute;inset:-4px;border-radius:13px;box-shadow:0 0 0 2px #8cff6a,0 0 18px #5cff4a99;pointer-events:none;z-index:6}
+.hc:not(.ok) .ci,.hc:not(.ok) .tb{filter:brightness(.55)}
+.hc:hover,.hc.sel{transform:translateY(-40%) scale(1.22) rotate(0)!important;z-index:20}
+.hc.sel{box-shadow:0 0 0 3px #fff,0 0 30px var(--gold)}
+.hc.drw{animation:drw .55s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes drw{from{transform:translate(38vw,-6vh) rotate(30deg) scale(.4);opacity:0}}
+.cost{position:absolute;top:-11px;left:-11px;width:36px;height:36px;display:grid;place-items:center;font:900 20px "Alegreya Sans";color:#fff;border-radius:50%;z-index:7;text-shadow:0 1px 3px #000;background:radial-gradient(circle at 35% 30%,#ffe28a,#9a6410);box-shadow:0 0 0 2px #2a1d0f,0 0 0 4px #e0b860,0 3px 8px #000}
+.hc .st{bottom:-10px}
+.hc .opb{top:auto;bottom:-9px;left:50%;translate:-50% 0}
+.fly{position:fixed;z-index:44;pointer-events:none;margin:0!important}
+.fly.cast{box-shadow:0 0 0 3px #fff8,0 0 60px var(--fc),0 20px 40px #000}
+
+
+#side,#rail{position:relative;z-index:5;display:flex;flex-direction:column;background:linear-gradient(#000000c0,#000000d8),var(--stone) center/300px;min-height:0;overflow:hidden;box-shadow:0 0 30px #000}
+#side{border-left:3px solid #4a3a28}
+#rail{border-right:3px solid #4a3a28;padding:1.4vh 14px;gap:1.4vh;overflow:hidden}
+@media(max-height:820px){#rail .tip,#rail .tipw{display:none}}
+@media(max-height:680px){#rail .vsb dl{display:none}}
+.ph{font:900 13px "Alegreya SC";color:var(--gold);display:flex;align-items:center;gap:8px;margin:0 0 8px;text-shadow:0 1px 2px #000}
+.ph::before,.ph::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#0000,#a07a38,#0000)}
+.tcount{text-align:center;padding:6px 0 2px}
+.tcount b{display:block;font:700 min(66px,7vh) "UnifrakturCook";line-height:1;color:var(--bone);text-shadow:0 0 26px var(--tc),0 3px 0 #000}
+.tcount small{font-weight:900;color:var(--tc);font-size:16px;text-shadow:0 1px 2px #000}
+.box{position:relative;border-radius:10px;padding:10px;background:linear-gradient(#0009,#000b),var(--leather) center/200px;box-shadow:0 4px 12px #000a}
+.fl1{display:flex;align-items:center;gap:10px}
+.fl1 .emb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--fc);background:#000;box-shadow:0 0 12px var(--fc)}
+.fl1 .emb svg{width:26px;height:26px;fill:var(--fc)}
+.fl1 b{display:block;font-size:16px}.fl1 span{font-size:13px;color:var(--dim)}
+.pw{height:12px;border-radius:6px;overflow:hidden;display:flex;background:#111;box-shadow:inset 0 1px 3px #000}
+.pw i{display:block;height:100%;transition:width .4s}
+.pwl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:3px}
+.vsb{border-left:4px solid var(--fc)}
+.vsb .t{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+.vsb .t svg{width:20px;height:20px;fill:var(--fc)}
+.vsb dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:6px 0 0;font-size:14px}
+.vsb dt{color:var(--dim)}.vsb dd{margin:0;font-weight:800;text-align:right}
+.tip{font-size:14px;line-height:1.35;color:#2a1a0c;font-weight:700;background:linear-gradient(#f4e6c044,#c9b08066),var(--parch) center/220px;border-radius:8px;padding:12px 14px;box-shadow:0 4px 12px #000a}
+.tip b{color:#8a1410}
+.pv{padding:1.6vh 16px 1vh;border-bottom:2px solid #4a3a28;flex:none;overflow:hidden}
+.pv .hc{--hh:min(260px,30vh);--hw:calc(var(--hh)*.72);margin:8px auto 0;cursor:default;transform:none!important}
+.pv .hc .ci,.pv .hc .tb{filter:none!important}
+.pv .fl{font-style:italic;color:#d8c8a8;font-size:14px;margin:20px 0 8px;text-align:center}
+.pv .gl{font-size:13px;color:var(--dim);margin:0 0 3px}
+.pv .gl b{color:var(--bone)}
+.pv .hint0{color:var(--dim);font-size:15px;text-align:center;margin-top:60px}
+.lg{flex:1;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000);padding:12px 14px;font-size:14px;min-height:0}
+.lg p{margin:0 0 5px;padding-left:9px;border-left:3px solid var(--lc,#5a4630);color:#cbbd9f}
+.lg p:first-of-type{color:#fff}
+.lg .l0{--lc:var(--mc,var(--gold))}.lg .l1{--lc:var(--ec,var(--blood))}
+
+
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse,#000a,#000e);animation:fin .35s}
+@keyframes fin{from{opacity:0}}
+.pan{position:relative;border-radius:14px;padding:clamp(16px,3vh,36px);max-width:min(920px,96vw);max-height:96vh;overflow:hidden;background:linear-gradient(#000000b8,#000000d8),var(--leather) center/260px;box-shadow:0 20px 70px #000;--rw:4px}
+.pan h2{font-size:clamp(36px,6vw,62px);text-align:center;text-shadow:0 3px 0 #000,0 0 30px #c01a1f88}
+.btn{position:relative;min-height:48px;padding:10px 26px;font:900 18px "Alegreya SC";color:#fff;text-shadow:0 2px 3px #000;background:linear-gradient(#ff40301a,#0005),var(--cloth) center/220px;border-radius:6px;box-shadow:inset 0 0 0 2px #e8c070,0 6px 16px #000a}
+.btn.alt{background:linear-gradient(#0006,#0008),var(--iron) center/200px}
+.btn:hover{filter:brightness(1.2)}
+.ctr{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#banner{position:fixed;left:0;right:0;top:40%;z-index:55;pointer-events:none;text-align:center;opacity:0}
+#banner div{display:inline-block;padding:16px 90px;font:700 clamp(40px,6.5vw,72px) "UnifrakturCook";color:#fff3d8;text-shadow:0 3px 0 #000,0 0 30px var(--bc,#dcb050);background:linear-gradient(90deg,#0000,#000c 18%,#000c 82%,#0000),var(--cloth) center/300px;-webkit-mask:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000);mask:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000)}
+#banner.on{animation:ban 1.5s}
+@keyframes ban{0%{opacity:0;transform:scaleY(.1) translateX(-40px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+#toast{position:fixed;left:50%;bottom:28%;translate:-50% 0;z-index:70;padding:10px 18px;border-radius:8px;font-weight:800;font-size:16px;color:#2a1a0c;background:linear-gradient(#f4e6c066,#c9b08088),var(--parch) center/200px;box-shadow:0 6px 20px #000;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+#loading{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0b0907;font:700 28px "UnifrakturCook";color:var(--bone)}
+#loading small{display:block;font:700 15px "Alegreya Sans";color:var(--dim);text-align:center;margin-top:10px}
+
+
+.menu{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#0000 30%,#000c 75%,#000 100%),url(../art/title.webp) center top/cover #0b0907}
+.menu .hero{text-align:center;padding:clamp(10px,4vh,48px) 16px 0;flex:none}
+.menu h1{font-size:min(11vw,13vh,128px);color:#f4e8cc;text-shadow:0 5px 0 #000,0 0 40px #000,0 0 60px #ff3a1a99}
+.menu .tag{color:#e8dcc0;font-size:clamp(14px,2.1vh,20px);max-width:620px;margin:.6vh auto 0;text-shadow:0 2px 6px #000,0 0 12px #000}
+.mw{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:0 16px 2vh;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.mh{font:900 clamp(13px,1.9vh,18px) "Alegreya SC";color:var(--gold);margin:1.4vh 0 .8vh;text-align:center;text-shadow:0 2px 4px #000}
+.facs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:min(1.2vw,14px)}
+.fac{position:relative;border-radius:12px;text-align:left;overflow:hidden;height:min(30vh,300px);display:flex;flex-direction:column;justify-content:flex-end;background:#000 center/cover;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px #000;--rw:3px}
+.fac .ci{transition:transform .5s}
+.fac:hover .ci{transform:scale(1.06)}
+.fac .fb{position:relative;z-index:2;padding:40px 14px 1.6vh;background:linear-gradient(#0000,#000e 45%)}
+.fac h3{font-size:clamp(15px,min(3vh,1.9vw),26px);color:#f4e8cc;text-shadow:0 2px 0 #000}
+.fac p{margin:4px 0 0;font-size:clamp(12px,1.75vh,15px);line-height:1.3;color:#d8c8a8}
+.fac .emb{position:absolute;top:12px;left:12px;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#000c;border:2px solid var(--fc);box-shadow:0 0 16px var(--fc)}
+.fac .emb svg{width:26px;height:26px;fill:var(--fc)}
+.fac:hover{transform:translateY(-5px)}
+.fac.on{box-shadow:0 0 0 3px #fff,0 0 40px var(--fc),0 10px 30px #000;transform:translateY(-5px)}
+.fac .chk{position:absolute;top:14px;right:12px;z-index:3;background:var(--fc);color:#000;font-weight:900;font-size:13px;padding:3px 10px;border-radius:12px;display:none}
+.fac.on .chk{display:block}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{min-height:40px;padding:6px 12px;font-size:15px;border-radius:24px;font-weight:800;background:linear-gradient(#000a,#000c),var(--leather) center/160px;box-shadow:inset 0 0 0 1px #6a5434}
+.opt.on{box-shadow:inset 0 0 0 2px var(--gold),0 0 14px #dcb05066;color:#ffe9b0}
+.menu .ctr{margin-top:2vh}.menu .ctr .btn{font-size:clamp(18px,2.6vh,24px);padding:1.4vh 54px}
+.orow{display:flex;justify-content:center;gap:0 4vw;flex-wrap:wrap}
+.lnk{color:#e8dcc0;text-decoration:underline;font-weight:800;min-height:40px}
+@media(max-width:760px){.facs{grid-template-columns:repeat(3,minmax(0,1fr))}.fac{height:16vh}.fac h3{font-size:15px}.fac p{display:none}.orow{gap:0}}
+.how{max-width:min(780px,94vw);border-radius:12px;padding:20px 26px;max-height:92vh;overflow:hidden;font-size:15px;color:#2a1a0c;font-weight:600;background:linear-gradient(#f4e6c055,#c9b08088),var(--parch) center/260px;box-shadow:0 8px 24px #000}
+.how h2{font-size:clamp(26px,4vh,40px);color:#2a1a0c;text-shadow:none;margin-bottom:6px}.how ul{margin:0;padding-left:20px;font-size:clamp(13px,1.9vh,16px)}
+.how b{color:#8a1410}
+.how li{margin:5px 0}
+.fan{text-align:center;color:#8a7a62;font-size:12px;margin-top:1vh}
+.mtop{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:3}
+.mull .cards{display:flex;gap:min(18px,1.5vw);justify-content:center;flex-wrap:nowrap;margin-top:2vh;--hh:min(36vh,290px,30vw);--hw:calc(var(--hh)*.72)}
+.mull .hc{cursor:pointer;transform:none!important}
+.mull .hc:hover{transform:translateY(-6px)!important}
+.mull .hc.x .ci,.mull .hc.x .tb{filter:grayscale(1) brightness(.35)}
+.mull .hc.x::after{content:"Cambiar";position:absolute;inset:38% 0 auto;z-index:8;text-align:center;font:900 24px "Alegreya SC";color:#ff6a5a;text-shadow:0 2px 4px #000}
+.mull p{text-align:center;color:#d8c8a8}
+.win{position:absolute;inset:0;border-radius:14px;background:center/cover;opacity:.35;z-index:-1}
+.stats{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 22px;margin:18px auto 0;font-size:16px;max-width:440px}
+.stats b{font-size:21px;text-align:center}.stats span{color:#d8c8a8}
+.stats .hd{font:900 14px "Alegreya SC";color:var(--gold);text-align:center}
+
+
+/* === estética angular: sin redondeos === */
+:root{--cham:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);--dia:polygon(50% 0,100% 50%,50% 100%,0 50%);--shield:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%)}
+.cd,.ring::before,.box,.tip,.pan,.how,.fac,.front,.front::before,.lane,#toast,.ftag,.backs i,.deck,.pw,.u.inf::after,.hqc.burn::after,.hc.ok .glw,.fac.on{border-radius:2px!important}
+.ci,.hc .ci,.u .nb,.hc .tb,.hqc .hqn{border-radius:0!important}
+.st,.cost,.opb,.kws i,.emb,.ib,.opt,.btn,.fac .chk{border-radius:0!important;box-shadow:none!important;border:0!important}
+.st{width:calc(var(--ch)*.29);height:calc(var(--ch)*.29);min-width:28px;min-height:28px;clip-path:var(--shp);background:var(--brass) center/70px;filter:drop-shadow(0 3px 3px #000)}
+.st::before{content:"";position:absolute;inset:3px;clip-path:var(--shp);background:var(--fill);z-index:-1}
+.at{--shp:var(--dia);--fill:radial-gradient(circle at 40% 30%,#ff5a40,#6a0808)}
+.hp{--shp:var(--shield);--fill:radial-gradient(circle at 40% 30%,#7ab85a,#1c3412)}
+.hp.hurt{--fill:radial-gradient(circle at 40% 30%,#ff9a3a,#7a2404)}
+.at,.hp,.hp.hurt{background:var(--brass) center/70px}
+.st.up{background:linear-gradient(#ffe89a,#c08a20)}
+.cost{clip-path:var(--hex);background:var(--brass) center/80px;filter:drop-shadow(0 3px 3px #000)}
+.cost::before{content:"";position:absolute;inset:3px;clip-path:var(--hex);background:radial-gradient(circle at 40% 30%,#ffe28a,#8a5608);z-index:-1}
+.opb{clip-path:var(--dia);background:var(--brass) center/60px;min-width:26px;height:26px;padding:0}
+.opb::before{content:"";position:absolute;inset:2.5px;clip-path:var(--dia);background:#0d0a07;z-index:-1}
+.kws i{clip-path:var(--dia);background:var(--brass) center/50px;position:relative;width:22px;height:22px}
+.kws i::before{content:"";position:absolute;inset:2px;clip-path:var(--dia);background:#0d0a07}
+.kws svg{position:relative;z-index:1}
+.emb{position:relative;clip-path:var(--hex);background:var(--brass) center/80px!important}
+.emb::before{content:"";position:absolute;inset:3px;clip-path:var(--hex);background:#0d0a07}
+.emb svg{position:relative;z-index:1;filter:drop-shadow(0 0 6px var(--fc))}
+.ib{clip-path:var(--cham);background:linear-gradient(#0006,#000a),var(--iron) center/120px;position:relative;filter:drop-shadow(0 2px 3px #000)}
+.ib::after{content:"";position:absolute;inset:0;clip-path:var(--cham);box-shadow:inset 0 0 0 2px #a07a38;pointer-events:none}
+.opt{clip-path:var(--cham);position:relative;background:linear-gradient(#000a,#000c),var(--iron) center/160px;font-family:"Alegreya SC";letter-spacing:.02em}
+.opt::after{content:"";position:absolute;inset:0;clip-path:var(--cham);box-shadow:inset 0 0 0 1.5px #6a5434;pointer-events:none}
+.opt.on{background:linear-gradient(#ff40301a,#0006),var(--cloth) center/200px;color:#fff3cf}
+.opt.on::after{box-shadow:inset 0 0 0 2px #e8c070}
+.btn{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);padding-inline:40px}
+.btn::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 0 0 2px #e8c070;pointer-events:none}
+.fac .chk{clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);padding:4px 10px 10px}
+.front::before{border-style:dashed;border-color:#ecdfc340}
+.pips i{width:12px}
+
+
+.phc{opacity:.6;outline:2px dashed #ffe08a;outline-offset:3px;pointer-events:none;animation:phin .16s ease-out;filter:saturate(.8) brightness(1.15)}
+@keyframes phin{from{transform:scale(.6);opacity:0}}
+.front:has(.phc) .em{display:none}
+.fly.drag{box-shadow:0 0 0 2px #ffe08a,0 24px 40px #000c!important;opacity:.95;transition:transform .12s,opacity .12s!important;animation:none!important}
+.lane.drop{background:linear-gradient(90deg,#0000,#dcb05022 15%,#dcb05022 85%,#0000)}
+.hand .hc,.u{touch-action:none}
+
+#prev{position:fixed;z-index:47;pointer-events:none;padding:7px 12px;font-weight:800;font-size:15px;line-height:1.25;color:#2a1a0c;background:linear-gradient(#f4e6c066,#c9b08088),var(--parch) center/200px;box-shadow:0 0 0 2px #a07a38,0 8px 18px #000c;white-space:nowrap}
+#prev b{color:#8a1410}
+.hqc.over .hqhp{color:#fff3b0;text-shadow:0 0 10px #ffd44a,0 2px 4px #000}

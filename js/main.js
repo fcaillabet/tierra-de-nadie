@@ -1,0 +1,69 @@
+/* ================= INPUT ================= */
+root.addEventListener('pointerover',e=>{
+  const c=e.target.closest('[data-id]');if(!c)return;
+  const nv={id:c.dataset.id,uid:c.dataset.uid?+c.dataset.uid:null};
+  if(PV&&PV.id===nv.id&&PV.uid===nv.uid)return;PV=nv;drawPV();if(c.matches('.hc.ok'))sfx('hover');
+});
+root.addEventListener('click',async e=>{
+  ainit();if(DR.swallow)return;
+  const a=e.target.closest('[data-a]')?.dataset.a;
+  if(a==='mus'){setMusic(!SET.music);render();return}
+  if(a==='sfx'){setSfx(!SET.sfx);render();return}
+  if(a==='fs'){fullscreen();return}
+  if(a==='menu'||a==='menu2'){sfx('click');if(a==='menu'&&G&&!G.over&&G.phase==='play'){if(!G.qm){G.qm=1;toast('Tocá Menú otra vez para abandonar la partida.');setTimeout(()=>{if(G)G.qm=0},2500);return}}G=null;PV=null;render();return}
+  if(!G){
+    const f=e.target.closest('[data-f]'),en=e.target.closest('[data-e]'),df=e.target.closest('[data-d]');
+    if(f){MN.f=f.dataset.f;if(MN.e===MN.f)MN.e='R';sfx('click');render();return}
+    if(en){MN.e=en.dataset.e;sfx('click');render();return}
+    if(df){MN.d=+df.dataset.d;sfx('click');render();return}
+    if(a==='how'){MN.how=1;sfx('click');render();return}
+    if(a==='howx'){MN.how=0;sfx('click');render();return}
+    if(a==='start'){sfx('bell');newGame()}
+    return;
+  }
+  if(a==='again'){sfx('bell');newGame();return}
+  if(G.phase==='mull'){
+    const h=e.target.closest('[data-hand]');if(h){const i=+h.dataset.hand;G.mull[i]=!G.mull[i];sfx('draw');render();return}
+    if(a==='mull')confirmMull();return;
+  }
+  if(G.over)return;
+  if(a==='end'){if(G.pend!=null||G.sel!=null){G.pend=null;G.sel=null;sfx('click');render()}else if(myTurn())endTurn();return}
+  if(!myTurn())return;
+  const hEl=e.target.closest('[data-hand]');
+  if(hEl){const i=+hEl.dataset.hand;G.sel=null;
+    if(G.pend===i){G.pend=null;render();return}
+    if(!canPlay(0,i)){const d=DEF[G.p[0].hand[i]];toast(G.p[0].k<d.c?'No te alcanzan los suministros.':d.t==='ord'?'No hay objetivos válidos.':'Tu retaguardia está llena (4 unidades).');return}
+    if(DEF[G.p[0].hand[i]].tg){G.pend=i;sfx('click');render()}else await playSeq(0,i);
+    return}
+  const uEl=e.target.closest('[data-uid]');
+  if(uEl){const uid=+uEl.dataset.uid,w=where(uid);if(!w)return;
+    if(G.pend!=null){if(orderTargets(0,G.p[0].hand[G.pend]).some(x=>x.uid===uid)){await playSeq(0,G.pend,uid)}else{G.pend=null;render()}return}
+    if(G.sel!=null&&w.pl===1){const s=where(G.sel);if(s&&targets(s.u).some(t=>t.k==='u'&&t.uid===uid))await attackSeq(G.sel,{k:'u',uid});else toast('No llega a esa unidad.');return}
+    if(w.pl===0){
+      if(G.sel===uid){G.sel=null;render();return}
+      if(!ready(w.u)){toast(w.u.sick&&!kw(w.u,'asalto')?'Recién llegó: actúa el próximo turno.':w.u.used>=maxAtk(w.u)?'Ya actuó este turno.':'No te alcanzan los suministros.');return}
+      G.sel=uid;sfx('click');render();return}
+  }
+  const hq=e.target.closest('[data-hq]');
+  if(hq&&G.sel!=null){const pl=+hq.dataset.hq,s=where(G.sel);if(s&&targets(s.u).some(t=>t.k==='hq'&&t.pl===pl)){await attackSeq(G.sel,{k:'hq',pl});return}}
+  const fr=e.target.closest('[data-zone="front"]');
+  if(fr&&G.sel!=null){const s=where(G.sel);if(s&&canMove(s.u)){await moveSeq(G.sel);return}}
+  if(G.sel!=null||G.pend!=null){G.sel=null;G.pend=null;render()}
+});
+document.addEventListener('keydown',e=>{
+  if(!G)return;
+  if(e.key==='Escape'&&(G.sel!=null||G.pend!=null)){G.sel=null;G.pend=null;render()}
+  if(e.key===' '&&!e.target.matches('[data-uid],[data-hand],button')){e.preventDefault();if(myTurn())endTurn()}
+  if(e.key==='Enter'&&e.target.matches('[data-uid],[data-hand]')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('fullscreenchange',()=>render());
+
+function boot(d){
+  if(d&&d.MN)MN=d.MN;
+  if(d&&d.G&&d.G.p){G=d.G;G.anim=false;G.fx=[];G.fresh=[];
+    if(G.over){G.ended=true;G.busy=true;render()}
+    else if(G.turn===1&&G.phase==='play'){render();aiTurn()}
+    else{G.busy=false;render()}}
+  else render();
+}
+preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})});
