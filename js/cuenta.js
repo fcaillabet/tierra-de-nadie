@@ -5,7 +5,8 @@ function nombreDe(u){const m=u?.user_metadata||{};return String(m.full_name||m.n
 async function cargarPerfil(){
   if(!ACC.sb||!ACC.user){ACC.perfil=null;return}
   let{data}=await ACC.sb.from('perfiles').select('nombre,es_editor').eq('id',ACC.user.id).maybeSingle();
-  if(!data){const nombre=nombreDe(ACC.user).padEnd(2,'.');await ACC.sb.from('perfiles').insert({id:ACC.user.id,nombre});data={nombre,es_editor:false}}
+  if(!data){const nombre=nombreDe(ACC.user).padEnd(2,'.');await ACC.sb.from('perfiles').insert({id:ACC.user.id,nombre});
+    ({data}=await ACC.sb.from('perfiles').select('nombre,es_editor').eq('id',ACC.user.id).maybeSingle());data=data||{nombre,es_editor:false}}
   ACC.perfil=data;
 }
 async function iniciarCuenta(){
