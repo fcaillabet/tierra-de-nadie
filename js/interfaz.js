@@ -143,11 +143,13 @@ function renderMenu(){
     body=`<div class="home"><div class="hl">
 <h1>Tierra de Nadie</h1><p class="tag">Ocho siglos de cruzada, atascados en el barro.</p>
 <nav class="mnav"><button class="mplay" data-go="modo">Jugar</button>
-${it('','Mazos','Armá tu propio mazo',1)}${it('','Taller','Diseño del juego (editores)',1)}
+${it('','Mazos','Armá tu propio mazo',1)}${esEditor()?it('taller','Taller','Diseño del juego'):''}
 ${it('how','Cómo se juega','Reglas en un minuto')}${it('set','Ajustes','Sonido, velocidad y efectos')}</nav></div>
-<aside class="hr"><div class="prof"><div class="pav">${sig(MN.f)}</div><div><b>Invitado</b><small>Las cuentas llegan con el juego online</small></div></div>
+<aside class="hr"><div class="prof"><div class="pav">${sig(MN.f)}</div><div class="pinfo">${ACC.user?`<b>${escH(ACC.perfil?.nombre||nombreDe(ACC.user))}</b><small>${esEditor()?'Editor del juego · ':''}<button class="lnk" data-a="salir">Cerrar sesión</button></small>`:`<b>Invitado</b><small>Jugás contra la IA sin cuenta</small>`}</div>${ACC.user?'':`<button class="gbtn" data-a="entrar"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Entrar con Google</button>`}</div>
 <div class="rcd"><p class="ph">Tu campaña</p><div class="rgrid"><span><b>${w}</b>Victorias</span><span><b>${l}</b>Derrotas</span><span><b>${w+l?Math.round(w/(w+l)*100):0}%</b>Efectividad</span></div></div>
 <div class="news"><p class="ph">Novedades del frente</p><ul><li><b>Peregrinos de la Trinchera:</b> la quinta facción. Sus mártires fortalecen a los de al lado.</li><li><b>Arrastrá y soltá</b> las cartas donde quieras, con vista previa.</li><li><b>Guardia</b> ahora protege solo lo que tiene al lado.</li><li>Cartas de <b>economía</b> en todas las facciones.</li></ul></div></aside></div>`;
+  }else if(scr==='taller'&&esEditor()){
+    body=renderTaller();
   }else if(scr==='modo'){
     const md=(go,img,t,d,dis)=>`<button class="mode ring${dis?' dis':''}" ${dis?'data-soon="1"':`data-go="${go}"`}>${art(img)}<div class="mb"><h3>${t}</h3><p>${d}</p>${dis?'<em>Próximamente</em>':''}</div></button>`;
     body=`<div class="mpage">${back}<h2 class="mt">Elegí cómo jugar</h2><div class="modes">
@@ -155,7 +157,7 @@ ${md('ia','heroA','Contra la IA','Elegí facción, rival y dificultad. Ideal par
 ${md('','heroH','Online','Enfrentate a otros jugadores y subí en el ranking semanal e histórico.',1)}
 ${md('','heroP','Desafío diario','Una batalla con reglas especiales, distinta cada día.',1)}</div></div>`;
   }else{
-    body=`<div class="mpage">${back}<h2 class="mt">Contra la IA</h2><div class="mw2"><div class="mh">Tu facción</div>
+    body=`<div class="mpage">${back}<h2 class="mt">Contra la IA</h2>${MN.draft?'<p class="tdraft">Estás probando el <b>borrador</b> del Taller. Lo que ves todavía no lo tiene nadie más.</p>':''}<div class="mw2"><div class="mh">Tu facción</div>
 <div class="facs">${Object.keys(F).map(f=>`<button class="fac ring f${f}${MN.f===f?' on':''}" data-f="${f}" style="--fc:${F[f].c}">${art('hero'+f)}<div class="emb">${sig(f)}</div><span class="chk">Elegida</span><div class="fb"><h3>${F[f].n}</h3><p>${F[f].d}</p></div></button>`).join('')}</div>
 <div class="orow"><div><div class="mh">Rival</div><div class="opts"><button class="opt${MN.e==='R'?' on':''}" data-e="R">Al azar</button>${Object.keys(F).filter(f=>f!==MN.f).map(f=>`<button class="opt${MN.e===f?' on':''}" data-e="${f}">${F[f].n}</button>`).join('')}</div>
 </div><div><div class="mh">Dificultad · ${DIFF[MN.d][1]}</div><div class="opts">${DIFF.map((d,i)=>`<button class="opt${MN.d===i?' on':''}" data-d="${i}" title="${d[1]}">${d[0]}</button>`).join('')}</div></div></div>

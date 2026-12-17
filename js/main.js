@@ -24,7 +24,16 @@ root.addEventListener('click',async e=>{
     if(e.target.closest('[data-soon]')){sfx('click');toast('Estamos trabajando en eso. Llega con el juego online.');return}
     if(go==='how'){MN.how=1;sfx('click');render();return}
     if(go==='set'){MN.set=1;sfx('click');render();return}
-    if(go){MN.scr=go;sfx(go==='home'?'click':'draw');render();return}
+    if(go==='taller'){if(!esEditor())return;MN.scr='taller';sfx('draw');render();tallerCargar();return}
+    if(go==='home'&&MN.draft){MN.draft=0;if(TL.pub)applyData(TL.pub)}
+    if(go){MN.scr=go;sfx(go==='home'?'click':'draw');render();if(go==='taller')tallerScroll();return}
+    if(a==='entrar'){sfx('click');entrar();return}
+    if(a==='salir'){sfx('click');salir();return}
+    const tf=e.target.closest('[data-tfac]');if(tf){TL.fac=tf.dataset.tfac;TL.sel=null;render();return}
+    const tc=e.target.closest('[data-tcard]');if(tc){TL.sel=tc.dataset.tcard;render();return}
+    const tp=e.target.closest('[data-tpick]');if(tp){const q=document.getElementById('tq');const c=TL.draft?.cartas[tp.dataset.tpick];if(q&&c){q.value='Sobre "'+c.n+'" ('+tp.dataset.tpick+'): ';q.focus()}return}
+    if(a==='tprobar'){if(TL.draft){applyData(TL.draft);MN.draft=1;MN.scr='ia';sfx('bell');render()}return}
+    if(a==='tsim'){if(!TL.busy&&TL.draft){tallerEnviar('Simulá el balance del borrador actual y decime qué facción está rota, si hay alguna.')}return}
     if(a==='how'){MN.how=1;sfx('click');render();return}
     if(a==='howx'){MN.how=0;sfx('click');render();return}
     if(a==='start'){sfx('bell');newGame()}
@@ -81,3 +90,8 @@ root.addEventListener('input',e=>{const k=e.target.dataset?.set;if(!k)return;
   SET[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;saveSet();applyVol();
   const v=document.getElementById('v_'+k);if(v)v.textContent=k==='vel'?'x'+SET[k]:Math.round(SET[k]*100)+'%';
   if(['tips'].includes(k))render();});
+
+root.addEventListener('submit',e=>{if(e.target.id==='tform'){e.preventDefault();const q=document.getElementById('tq');const v=q.value;q.value='';tallerEnviar(v)}});
+root.addEventListener('keydown',e=>{if(e.target.id==='tq'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('tform').requestSubmit()}});
+root.addEventListener('change',e=>{if(e.target.id==='tup'){tallerSubir(e.target.files[0]);e.target.value=''}});
+iniciarCuenta();

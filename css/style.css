@@ -343,3 +343,44 @@ clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linea
 .mw2{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1180px;width:100%;margin:0 auto;min-height:0}
 .s-ia .mt{margin-bottom:0}
 @media(max-width:800px){.home{grid-template-columns:1fr}.hr{display:none}.modes{grid-template-columns:1fr;max-height:none}.mode .mb{padding-top:30px}.mode h3{font-size:24px}}
+
+/* ===== Cuenta ===== */
+.pinfo{flex:1}.lnk{color:var(--gold);text-decoration:underline;font-size:13px;padding:0}
+.gbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:800;color:#1f1f1f;background:#fff;clip-path:var(--cham);white-space:nowrap}
+.gbtn svg{width:18px;height:18px}
+.tdraft{text-align:center;color:#ffd98a;margin:.5vh 0 0}
+/* ===== Taller ===== */
+.menu.s-taller{background:linear-gradient(#000c,#000e),url(../art/bg.webp) center/cover #0b0907}
+.taller{padding-bottom:1.5vh}
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tbar h2{font-size:min(6vh,46px);margin-left:8px}
+.tbar .sp{flex:1}
+.tsm{min-height:40px;padding:6px 22px;font-size:15px;display:inline-flex;align-items:center;cursor:pointer}
+.tgrid{flex:1;display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.35fr);gap:18px;min-height:0;margin-top:1.5vh}
+.tchat,.tview{display:flex;flex-direction:column;min-height:0;background:linear-gradient(#000a,#000c),var(--stone) center/300px;padding:12px}
+.tlog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;min-height:0}
+.tm{max-width:88%;padding:9px 13px;font-size:15px;line-height:1.4}
+.tm b:first-child{display:block;font:900 12px "Alegreya SC";color:var(--gold);margin-bottom:2px}
+.tm.yo{align-self:flex-end;background:#3a1a10;border-left:3px solid var(--blood)}
+.tm.bot{align-self:flex-start;background:#1e1810;border-left:3px solid var(--gold)}
+.tm.err{border-left-color:#ff5a4a;color:#ffb0a0}
+.tm.sys{align-self:center;max-width:100%;font-size:13px;color:var(--dim);background:none;padding:2px 8px}
+.tm.wait{opacity:.8;animation:pulse 1.2s infinite}
+.tin{display:flex;gap:10px;margin-top:10px}
+.tin textarea{flex:1;resize:none;font:16px "Alegreya Sans";color:var(--bone);background:#0d0a07;border:1px solid #6a5434;padding:8px 10px}
+.tin textarea:focus{outline:2px solid var(--gold)}
+.ttabs{display:flex;gap:6px;flex-wrap:wrap}
+.ttabs .opt{min-height:36px;font-size:13px;padding:4px 10px}
+.tdim{color:var(--dim);font-size:13px;margin:8px 0}
+.tcards{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 12px;padding:10px 10px 14px;min-height:0;align-content:start}
+.tcd{position:relative;aspect-ratio:.72;--ch:128px;border-radius:2px}
+.tcd .nb{position:absolute;left:0;right:0;bottom:0;padding:12px 4px 8px;text-align:center;font:900 11px/1.05 "Alegreya Sans";color:#f4e8cc;background:linear-gradient(#0000,#000d 45%);z-index:2}
+.tcd .cost{width:28px;height:28px;font-size:15px;top:-8px;left:-8px}
+.tcd .st{width:26px;height:26px;min-width:26px;min-height:26px;font-size:13px}
+.tcd.cam{outline:2px solid var(--gold);outline-offset:2px}
+.tcn{position:absolute;top:4px;right:4px;z-index:3;font-weight:900;font-size:12px;background:#000c;padding:1px 5px}
+.tnew{position:absolute;top:24px;right:4px;z-index:3;font:900 10px "Alegreya SC";color:#1a120a;background:var(--gold);padding:1px 5px}
+.tdet{max-height:28vh;overflow:auto;border-top:2px solid #4a3a28;padding-top:8px}
+.tdl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:0 0 10px}
+.tdl dt{color:var(--dim)}.tdl dd{margin:0}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
