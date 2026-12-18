@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "paginas": [
+  {
+   "slug": "portada",
+   "titulo": "Portada",
+   "categoria": "Guías",
+   "resumen": "La enciclopedia de Tierra de Nadie: mundo, facciones, cartas y reglas.",
+   "contenido": "# Bienvenido a la Wiki de Tierra de Nadie\n\nEsta wiki reúne todo lo que hay que saber del juego: el mundo y sus bandos, cómo se juega, qué hace cada carta y cómo armar una buena estrategia.\n\n## Por dónde empezar\n- ¿Nunca jugaste? Lee [[como-jugar|Cómo jugar]] y después [[el-tablero|El tablero]].\n- ¿Quieres entender el mundo? Empieza por [[el-mundo|El mundo de Tierra de Nadie]].\n- ¿Buscas una carta? Usa el buscador de la izquierda o abre la página de su facción.\n\n## Las cinco facciones\n{{faccion:A}}\n{{faccion:H}}\n{{faccion:S}}\n{{faccion:G}}\n{{faccion:P}}\n\n## Cómo usar la wiki\n- El buscador revisa títulos y contenido.\n- Las categorías agrupan las páginas por tema.\n- Los enlaces en **rojo** apuntan a páginas que todavía no existen.\n- Las páginas de cartas y facciones se generan solas a partir del diseño actual del juego, así que siempre están al día.\n\n> ¿Algo está mal o falta? Los editores pueden corregirlo con el **Modo estudio**.\n",
+   "orden": 0,
+   "imagen": ""
+  },
+  {
+   "slug": "el-mundo",
+   "titulo": "El mundo de Tierra de Nadie",
+   "categoria": "Lore",
+   "resumen": "Una guerra santa que nunca terminó, peleada en trincheras entre la fe y el abismo.",
+   "contenido": "# El mundo de Tierra de Nadie\n\nImagina una gran guerra que empezó hace siglos y nunca se detuvo. Las cruzadas no terminaron: se hundieron en el barro. Con el tiempo, las espadas dieron paso a los fusiles, los castillos a las trincheras y los estandartes a los alambres de púas. Lo único que no cambió fue el odio.\n\nEntre las líneas enemigas se extiende la **Tierra de Nadie**: un páramo de cráteres, cruces quebradas y humo, donde cada metro se paga con sangre. Ahí se juega todo.\n\n## Los bandos\n- **[[faccion-a|Nueva Antioquía]]**: el último gran reino de la fe, disciplinado y blindado.\n- **[[faccion-h|Legión Herética]]**: los que pactaron con el infierno y lo traen consigo.\n- **[[faccion-s|Sultanato de Hierro]]**: alquimistas y asesinos que pelean por su propio imperio.\n- **[[faccion-g|Culto del Grial Negro]]**: devotos de la podredumbre, que convierten la peste en arma.\n- **[[faccion-p|Peregrinos de la Trinchera]]**: fanáticos descalzos que marchan hacia la muerte cantando.\n\n## El bastión\nCada ejército defiende un **bastión**: una catedral, una ciudadela o un santuario que sostiene su frente. Si el bastión cae, cae el ejército. En el juego, el bastión es una carta más de tu retaguardia (ver [[el-tablero|El tablero]]).\n\n## Sobre esta ambientación\nTierra de Nadie es un fan game inspirado en un universo creado por otros autores. Los textos de esta wiki son propios y describen la versión del mundo que vive dentro del juego. Ver [[acerca|Acerca del fan game]].\n",
+   "orden": 1,
+   "imagen": ""
+  },
+  {
+   "slug": "lore-a",
+   "titulo": "Nueva Antioquía: historia",
+   "categoria": "Lore",
+   "resumen": "El último gran reino de la fe: disciplina, blindaje y artillería bendita.",
+   "contenido": "# Nueva Antioquía\n\nNueva Antioquía es lo que queda del viejo mundo cristiano: un reino amurallado que se niega a caer. Sus soldados no son héroes, son reclutas cansados, pero tienen algo que los demás no: **orden**. Cada línea sabe qué hacer, cada cañón está bendecido y cada herida tiene una hermana que la cura.\n\n## Cómo pelea\n- Una primera línea sólida, con unidades como el [[carta-a4|Portaestandarte]] que protegen a sus vecinos con **Guardia**.\n- Artillería que golpea desde atrás sin recibir respuesta: el [[carta-a7|Sacerdote francotirador]], el [[carta-a12|Cañón bendito]] y el [[carta-a8|Mortero de campaña]].\n- Curas para el bastión, como la [[carta-a10|Hermana de misericordia]] y la orden [[carta-o2|Oración de campo]].\n\n## El bastión\nSu bastión es la **Catedral-bastión**, una iglesia convertida en fortaleza, con campanarios usados como torres de observación.\n\n## Cartas destacadas\n{{carta:a9}}\n{{carta:a11}}\n\n## Todas sus cartas\n{{cartas:faccion=A}}\n\nVer también: [[faccion-a|ficha de la facción]] y [[estrategia-a|estrategia]].\n",
+   "orden": 10,
+   "imagen": "art/A2_9.webp"
+  },
+  {
+   "slug": "lore-h",
+   "titulo": "Legión Herética: historia",
+   "categoria": "Lore",
+   "resumen": "Los que pactaron con el infierno: asaltos brutales y daño directo al bastión.",
+   "contenido": "# Legión Herética\n\nLa Legión Herética nació de soldados que, rodeados y sin esperanza, aceptaron una oferta que no debían aceptar. Ahora pelean con fuerzas que no son de este mundo. No buscan conquistar: buscan **romper**. Su meta es llegar al bastión enemigo y derribarlo, cueste lo que cueste.\n\n## Cómo pelea\n- Unidades con **Asalto** que golpean el mismo turno en que llegan, como el [[carta-h6|Lobo de guerra]].\n- Daño directo al bastión: el [[carta-h4|Sacerdote hereje]] y el [[carta-h10|Condenado]] lo dañan al llegar o al morir.\n- Pactos que se pagan con la propia sangre: [[carta-p1|Pacto de sangre]] y [[carta-e4|Sacrificio de sangre]] cambian vida del bastión por cartas o suministro.\n\n## El bastión\nLa **Ciudadela de hueso**, levantada con lo que dejaron las batallas anteriores.\n\n## Cartas destacadas\n{{carta:h9}}\n{{carta:h7}}\n\n## Todas sus cartas\n{{cartas:faccion=H}}\n\nVer también: [[faccion-h|ficha de la facción]] y [[estrategia-h|estrategia]].\n",
+   "orden": 11,
+   "imagen": "art/H2_9.webp"
+  },
+  {
+   "slug": "lore-s",
+   "titulo": "Sultanato de Hierro: historia",
+   "categoria": "Lore",
+   "resumen": "Alquimia, bronce y asesinos que ignoran la Guardia.",
+   "contenido": "# Sultanato de Hierro\n\nEl Sultanato de Hierro no pelea por la cruz ni por el abismo: pelea por sí mismo. Sus talleres alquímicos fabrican autómatas de latón y elixires que endurecen la carne como bronce. Sus asesinos se mueven entre las trincheras sin ser vistos.\n\n## Cómo pelea\n- Asesinos con **Sigilo** que ignoran la Guardia, como el [[carta-s3|Asesino del Sultán]].\n- **Blindaje**: el [[carta-s4|Alquimista jabireano]] y el [[carta-q1|Elixir de bronce]] vuelven a sus unidades difíciles de dañar.\n- Robo de cartas para tener siempre una respuesta: [[carta-q3|Juramento del Sultán]] y el [[carta-s9|Homúnculo de latón]].\n\n## El bastión\nLa **Fortaleza de bronce**, con cúpulas forradas de metal que resisten la artillería.\n\n## Cartas destacadas\n{{carta:s6}}\n{{carta:s7}}\n\n## Todas sus cartas\n{{cartas:faccion=S}}\n\nVer también: [[faccion-s|ficha de la facción]] y [[estrategia-s|estrategia]].\n",
+   "orden": 12,
+   "imagen": "art/S2_9.webp"
+  },
+  {
+   "slug": "lore-g",
+   "titulo": "Culto del Grial Negro: historia",
+   "categoria": "Lore",
+   "resumen": "Plaga y moscas: el enemigo se pudre solo.",
+   "contenido": "# Culto del Grial Negro\n\nEl Culto del Grial Negro adora la corrupción. Para ellos, la peste no es una desgracia: es una bendición que hay que repartir. Sus filas avanzan entre nubes de moscas, y lo que tocan empieza a pudrirse.\n\n## Cómo pelea\n- **Plaga**: lo que dañan sus unidades queda infectado y pierde vida turno tras turno. Ver [[palabras-clave|Palabras clave]].\n- Infección masiva: la [[carta-r1|Miasma]] infecta a todo el ejército enemigo.\n- Cuerpos resistentes como la [[carta-g5|Bestia hinchada]] que aguantan mientras la plaga hace el trabajo.\n\n## El bastión\nLa **Catedral podrida**, un templo hundido en el barro donde nadie se atreve a respirar hondo.\n\n## Cartas destacadas\n{{carta:g7}}\n{{carta:g4}}\n\n## Todas sus cartas\n{{cartas:faccion=G}}\n\nVer también: [[faccion-g|ficha de la facción]] y [[estrategia-g|estrategia]].\n",
+   "orden": 13,
+   "imagen": "art/G2_9.webp"
+  },
+  {
+   "slug": "lore-p",
+   "titulo": "Peregrinos de la Trinchera: historia",
+   "categoria": "Lore",
+   "resumen": "Fanáticos descalzos: mueren fácil, pero cada mártir inspira a sus vecinos.",
+   "contenido": "# Peregrinos de la Trinchera\n\nLos Peregrinos no tienen reino ni uniforme. Son multitudes descalzas que caminan hacia el frente cantando, convencidas de que morir en la trinchera es la forma más alta de fe. Sus mandos no los cuidan: los **gastan**, porque cada caído vuelve más feroces a los que siguen.\n\n## Cómo pelea\n- **Mártir**: muchas de sus unidades tienen un efecto al morir que fortalece a las cartas que tenían al lado. Por eso **el orden en que las pones importa**.\n- Unidades baratas y numerosas, como el [[carta-pe1|Peregrino descalzo]], y unidades que generan más fieles, como la [[carta-pe4|Turba de fanáticos]].\n- Órdenes de sacrificio y fe: [[carta-f1|Martirio voluntario]], [[carta-f3|Procesión]] y [[carta-f2|Ayuno]].\n\n## El bastión\nEl **Santuario errante**, un relicario que los peregrinos llevan con ellos de trinchera en trinchera.\n\n## Cartas destacadas\n{{carta:pe9}}\n{{carta:pe10}}\n\n## Todas sus cartas\n{{cartas:faccion=P}}\n\nVer también: [[faccion-p|ficha de la facción]] y [[estrategia-p|estrategia]].\n",
+   "orden": 14,
+   "imagen": "art/P2_9.webp"
+  },
+  {
+   "slug": "como-jugar",
+   "titulo": "Cómo jugar",
+   "categoria": "Reglas y mecánicas",
+   "resumen": "Lo básico para tu primera partida.",
+   "contenido": "# Cómo jugar\n\nCada jugador tiene un mazo de su facción y un **bastión**. Gana quien deja el bastión enemigo en 0 de vida.\n\n## Un turno\n1. Recibes **suministro** (ver [[suministro|Suministro y economía]]) y robas una carta.\n2. Juegas cartas de tu mano pagando su costo.\n3. Mueves unidades a la [[el-tablero|primera línea]] o atacas, pagando su costo de operación.\n4. Terminas el turno.\n\n## Antes de empezar\nAl principio puedes cambiar las cartas de tu mano inicial que no te sirvan (mulligan). Marca las que quieres devolver y confirma.\n\n## Tipos de carta\n| Tipo | Qué hace |\n|---|---|\n| Infantería | Unidad básica. Puede avanzar a primera línea. |\n| Pesada | Unidad grande y cara. También avanza. |\n| Artillería | Ataca desde la retaguardia a cualquier objetivo, no recibe daño de vuelta y no puede avanzar. |\n| Orden | Efecto inmediato. Ver [[ordenes|Órdenes]]. |\n\n## Atacar\n- Desde la retaguardia solo puedes atacar unidades enemigas en primera línea.\n- Desde la primera línea puedes atacar la retaguardia enemiga y su bastión.\n- Cuando dos unidades pelean, las dos se hacen daño (salvo la artillería, que ataca de lejos).\n\n## Fin del mazo\nSi te quedas sin cartas, cada vez que tengas que robar tu bastión recibe daño, y ese daño crece cada vez (fatiga).\n\nSiguiente paso: [[el-tablero|El tablero]].\n",
+   "orden": 20,
+   "imagen": ""
+  },
+  {
+   "slug": "el-tablero",
+   "titulo": "El tablero",
+   "categoria": "Reglas y mecánicas",
+   "resumen": "Primera línea, retaguardia y bastión.",
+   "contenido": "# El tablero\n\nEl campo tiene tres zonas.\n\n## Retaguardia\nCada jugador tiene su propia retaguardia, con lugar para varias unidades y su **bastión**. El bastión es una carta más de la fila: puedes desplegar unidades a su izquierda o a su derecha, y eso importa por la [[palabras-clave|Guardia]], que protege solo a lo que tiene al lado.\n\n## Primera línea\nEs una sola franja en el medio, y la controla **un solo jugador a la vez**. Si tus unidades están ahí, el enemigo no puede avanzar hasta sacarlas. Controlar la primera línea te deja atacar la retaguardia y el bastión enemigos.\n\n## Bastión\nEmpieza con 20 de vida (25 para la IA en dificultad alta). Las curas pueden subirlo por encima de 20, hasta 99. Si llega a 0, pierdes.\n\n## Posición\nAl arrastrar una carta verás una silueta que muestra exactamente dónde va a quedar. Pensar la posición es clave:\n- Una unidad con **Guardia** al lado de tu bastión lo protege.\n- Los **mártires** de los [[faccion-p|Peregrinos]] fortalecen a sus vecinos al morir.\n",
+   "orden": 21,
+   "imagen": ""
+  },
+  {
+   "slug": "suministro",
+   "titulo": "Suministro y economía",
+   "categoria": "Reglas y mecánicas",
+   "resumen": "Cómo se gana y se gasta el suministro.",
+   "contenido": "# Suministro y economía\n\nEl **suministro** es la moneda del juego: con él juegas cartas, mueves unidades y atacas.\n\n- Cada turno tu suministro máximo sube en 1, hasta 10.\n- Al empezar tu turno se llena hasta el máximo.\n- Jugar una carta cuesta su número de la esquina.\n- Mover o atacar con una unidad cuesta su **costo de operación** (el número pequeño).\n\n## Órdenes de economía\nCada facción tiene órdenes que cambian las reglas:\n- **Para siempre**: suben tu máximo en 1 (por ejemplo [[carta-e1|Diezmo de guerra]] o [[carta-f4|Limosna]]). El máximo con estas cartas llega hasta 12.\n- **Solo este turno**: dan suministro extra inmediato (por ejemplo [[carta-e2|Convoy de suministros]]). En un turno no puedes acumular más de 15.\n\n> Consejo: una orden de “para siempre” rinde más cuanto antes la juegues.\n",
+   "orden": 22,
+   "imagen": ""
+  },
+  {
+   "slug": "palabras-clave",
+   "titulo": "Palabras clave",
+   "categoria": "Reglas y mecánicas",
+   "resumen": "Resumen de las habilidades del juego.",
+   "contenido": "# Palabras clave\n\nLas habilidades especiales de las unidades. La lista completa, siempre actualizada con el diseño del juego, está en el [[glosario|Glosario]].\n\n- **Guardia**: protege a lo que tiene justo al lado (unidades o bastión).\n- **Asalto**: puede atacar el mismo turno en que entra.\n- **Sigilo**: ignora la Guardia.\n- **Ráfaga**: ataca dos veces por turno.\n- **Plaga**: lo que daña queda infectado y pierde 1 de vida al inicio de cada turno de su dueño.\n- **Blindaje**: resta ese número a cada daño recibido.\n- **Mártir**: efecto que se activa al morir y alcanza a las cartas vecinas.\n",
+   "orden": 23,
+   "imagen": ""
+  },
+  {
+   "slug": "ordenes",
+   "titulo": "Órdenes",
+   "categoria": "Reglas y mecánicas",
+   "resumen": "Cartas de efecto inmediato.",
+   "contenido": "# Órdenes\n\nLas órdenes no se quedan en el tablero: hacen su efecto y se descartan. Algunas piden elegir un objetivo (una unidad aliada o enemiga) y otras afectan a todos.\n\n## Tipos comunes\n- **Daño**: [[carta-o1|Bombardeo santo]], [[carta-q4|Ejecución]].\n- **Mejoras**: [[carta-o3|Reliquia bendita]], [[carta-p3|Unción profana]].\n- **Área**: [[carta-o4|Andanada de gas]], [[carta-q2|Fuego griego]].\n- **Economía**: ver [[suministro|Suministro y economía]].\n\n{{cartas:tipo=ord}}\n",
+   "orden": 24,
+   "imagen": ""
+  },
+  {
+   "slug": "estrategia-a",
+   "titulo": "Estrategia: Nueva Antioquía",
+   "categoria": "Guías",
+   "resumen": "Consejos para jugar con Nueva Antioquía.",
+   "contenido": "# Estrategia: Nueva Antioquía\n\nJuega a largo plazo. Pon Guardia al lado de tu bastión, deja que la artillería limpie la primera línea y cura cuando haga falta. Tus cartas pesadas, como la [[carta-a9|Armadura de asedio]], cierran la partida.\n\n## Ideas clave\n- Revisa la [[faccion-a|ficha de la facción]] para ver todas sus cartas.\n- Mira su [[lore-a|historia]] para entender su estilo.\n- Ajusta tu orden de juego según la facción rival.\n\n{{faccion:A}}\n",
+   "orden": 30,
+   "imagen": ""
+  },
+  {
+   "slug": "estrategia-h",
+   "titulo": "Estrategia: Legión Herética",
+   "categoria": "Guías",
+   "resumen": "Consejos para jugar con Legión Herética.",
+   "contenido": "# Estrategia: Legión Herética\n\nSé rápido. Usa Asalto para golpear al llegar, apunta al bastión siempre que puedas y paga con vida los pactos si te dan la ventaja. Si la partida se alarga, pierdes ventaja.\n\n## Ideas clave\n- Revisa la [[faccion-h|ficha de la facción]] para ver todas sus cartas.\n- Mira su [[lore-h|historia]] para entender su estilo.\n- Ajusta tu orden de juego según la facción rival.\n\n{{faccion:H}}\n",
+   "orden": 31,
+   "imagen": ""
+  },
+  {
+   "slug": "estrategia-s",
+   "titulo": "Estrategia: Sultanato de Hierro",
+   "categoria": "Guías",
+   "resumen": "Consejos para jugar con Sultanato de Hierro.",
+   "contenido": "# Estrategia: Sultanato de Hierro\n\nJuega con información y precisión. Roba cartas, blinda a tus mejores unidades y usa el Sigilo para eliminar a quien está detrás de una Guardia.\n\n## Ideas clave\n- Revisa la [[faccion-s|ficha de la facción]] para ver todas sus cartas.\n- Mira su [[lore-s|historia]] para entender su estilo.\n- Ajusta tu orden de juego según la facción rival.\n\n{{faccion:S}}\n",
+   "orden": 32,
+   "imagen": ""
+  },
+  {
+   "slug": "estrategia-g",
+   "titulo": "Estrategia: Culto del Grial Negro",
+   "categoria": "Guías",
+   "resumen": "Consejos para jugar con Culto del Grial Negro.",
+   "contenido": "# Estrategia: Culto del Grial Negro\n\nSé paciente. Infecta todo lo que puedas y aguanta con unidades de mucha vida. La plaga gana las partidas largas.\n\n## Ideas clave\n- Revisa la [[faccion-g|ficha de la facción]] para ver todas sus cartas.\n- Mira su [[lore-g|historia]] para entender su estilo.\n- Ajusta tu orden de juego según la facción rival.\n\n{{faccion:G}}\n",
+   "orden": 33,
+   "imagen": ""
+  },
+  {
+   "slug": "estrategia-p",
+   "titulo": "Estrategia: Peregrinos de la Trinchera",
+   "categoria": "Guías",
+   "resumen": "Consejos para jugar con Peregrinos de la Trinchera.",
+   "contenido": "# Estrategia: Peregrinos de la Trinchera\n\nPiensa en las posiciones. Pon a los mártires junto a las unidades que quieres fortalecer y no tengas miedo de perder piezas baratas: cada muerte suma.\n\n## Ideas clave\n- Revisa la [[faccion-p|ficha de la facción]] para ver todas sus cartas.\n- Mira su [[lore-p|historia]] para entender su estilo.\n- Ajusta tu orden de juego según la facción rival.\n\n{{faccion:P}}\n",
+   "orden": 34,
+   "imagen": ""
+  },
+  {
+   "slug": "mazos-iniciales",
+   "titulo": "Mazos iniciales",
+   "categoria": "Guías",
+   "resumen": "Los mazos con los que arranca cada facción.",
+   "contenido": "# Mazos iniciales\n\nCada facción empieza con un mazo armado. Estas tablas se generan solas con el diseño actual del juego.\n\n## Nueva Antioquía\n{{cartas:faccion=A,mazo=1}}\n## Legión Herética\n{{cartas:faccion=H,mazo=1}}\n## Sultanato de Hierro\n{{cartas:faccion=S,mazo=1}}\n## Culto del Grial Negro\n{{cartas:faccion=G,mazo=1}}\n## Peregrinos de la Trinchera\n{{cartas:faccion=P,mazo=1}}\n",
+   "orden": 40,
+   "imagen": ""
+  },
+  {
+   "slug": "preguntas-frecuentes",
+   "titulo": "Preguntas frecuentes",
+   "categoria": "Guías",
+   "resumen": "Dudas comunes sobre reglas.",
+   "contenido": "# Preguntas frecuentes\n\n**¿La Guardia protege a toda la fila?**\nNo. Solo protege a lo que tiene justo al lado, incluido el bastión.\n\n**¿Puede el bastión tener más de 20 de vida?**\nSí. Las curas lo suben hasta 99.\n\n**¿La artillería recibe daño cuando ataca?**\nNo. Ataca de lejos y no recibe respuesta, pero tampoco puede avanzar a la primera línea.\n\n**¿Qué pasa si me quedo sin cartas?**\nCada robo fallido daña a tu bastión, y cada vez más.\n\n**¿Puedo elegir dónde poner una carta?**\nSí. Arrástrala y suéltala en el lugar exacto, incluso a un lado u otro del bastión.\n\n**¿El juego tiene otros idiomas?**\nSí: español neutro, español rioplatense e inglés. Se cambia en Ajustes.\n",
+   "orden": 41,
+   "imagen": ""
+  },
+  {
+   "slug": "novedades",
+   "titulo": "Novedades",
+   "categoria": "Novedades",
+   "resumen": "Historial de cambios del juego.",
+   "contenido": "# Novedades\n\n## Diciembre de 2026\n- **Wiki**: esta enciclopedia, editable desde el Modo estudio.\n- **Idiomas**: español neutro, español rioplatense e inglés.\n- **Estudio**: editor visual para cartas, mazos, facciones, pantallas, tema, reglas, textos e imágenes.\n- **Efectos por piezas**: las cartas pueden armarse combinando efectos.\n- **Asesor de balance**: sugiere ajustes a partir de simulaciones.\n- **Inicio de sesión con Google** y perfil.\n\n## Antes\n- Quinta facción: [[faccion-p|Peregrinos de la Trinchera]].\n- La Guardia pasó a proteger solo a sus vecinos.\n- El bastión puede curarse por encima de 20.\n- Arrastrar cartas a una posición exacta con vista previa.\n",
+   "orden": 50,
+   "imagen": ""
+  },
+  {
+   "slug": "acerca",
+   "titulo": "Acerca del fan game",
+   "categoria": "Novedades",
+   "resumen": "Proyecto sin fines de lucro.",
+   "contenido": "# Acerca del fan game\n\n**Tierra de Nadie** es un fan game gratuito y sin fines de lucro, hecho por amigos para jugar entre amigos.\n\n- Está inspirado en el universo de **Trench Crusade**, creado por Mike Franchina y Tuomas Pirinen. Todos los derechos de ese universo pertenecen a sus autores.\n- Este proyecto **no está afiliado** ni respaldado por ellos.\n- Las mecánicas toman ideas de los juegos de cartas de guerra por líneas.\n- Los textos de esta wiki son originales y describen la versión del mundo que existe dentro del juego.\n\n## Créditos\n- Diseño del juego: Juanjo.\n- Desarrollo: Felipe.\n",
+   "orden": 51,
+   "imagen": ""
+  }
+ ]
+}

@@ -25,6 +25,7 @@ root.addEventListener('click',async e=>{
     if(go==='how'){MN.how=1;sfx('click');render();return}
     if(go==='set'){MN.set=1;sfx('click');render();return}
     if(go==='taller'){if(!esEditor())return;abrirEstudio();return}
+    if(go==='wiki'){sfx('draw');abrirWiki();return}
     if(go==='home'&&MN.draft){MN.draft=0;if(TL.pub)applyData(TL.pub)}
     if(go){MN.scr=go;sfx(go==='home'?'click':'draw');render();if(go==='taller')tallerScroll();return}
     if(a==='entrar'){sfx('click');entrar();return}
@@ -70,6 +71,7 @@ root.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{
   if(typeof ES!=='undefined'&&ES.abierto)return;
+  if(typeof WK!=='undefined'&&WK.abierto)return;
   if(!G)return;
   if(e.key==='Escape'&&(G.sel!=null||G.pend!=null)){G.sel=null;G.pend=null;render()}
   if(e.key===' '&&!e.target.matches('[data-uid],[data-hand],button')){e.preventDefault();if(myTurn())endTurn()}
@@ -85,7 +87,7 @@ function boot(d){
     else{G.busy=false;render()}}
   else render();
 }
-cargarJuegoPublicado().then(J=>{if(J)applyData(J)}).catch(()=>{}).finally(()=>preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{})}));
+cargarJuegoPublicado().then(J=>{if(J)applyData(J)}).catch(()=>{}).finally(()=>preload(()=>{document.getElementById('loading').remove();hot?.ready?hot.ready(boot):boot(hot?.data??{});if(typeof wkDesdeHash==='function')wkDesdeHash()}));
 
 root.addEventListener('input',e=>{const k=e.target.dataset?.set;if(!k)return;
   SET[k]=e.target.type==='checkbox'?e.target.checked:e.target.tagName==='SELECT'?e.target.value:+e.target.value;saveSet();applyVol();

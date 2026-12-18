@@ -160,7 +160,7 @@ pza_danio:'{n} damage {o}',pza_curar:'heals {n} {o}',pza_buff:'{a}/{h} {o}',pza_
 pza_suministro:'+{n} supply this turn',pza_suministro_max:'+{n} max supply',pza_blindaje:'Armor {n} {o}',pza_clave:'{k} {o}',
 pza_invocar:'puts {c} next to it',pza_unidad:'a unit',pza_sacrificar:'sacrifices {o}',
 dif0_n:'Recruit',dif0_d:'The AI makes frequent mistakes.',dif1_n:'Veteran',dif1_d:'An AI that knows what it is doing.',dif2_n:'Iron Saint',dif2_d:'The AI starts with a {n} bastion and one extra card.',
-titulo:'Tierra de Nadie',lema:'Eight centuries of crusade, stuck in the mud.',jugar:'Play',mazos:'Decks',mazos_d:'Build your own deck',taller:'Workshop',taller_d:'Game design',
+titulo:'Tierra de Nadie',lema:'Eight centuries of crusade, stuck in the mud.',jugar:'Play',mazos:'Decks',mazos_d:'Build your own deck',taller:'Workshop',taller_d:'Game design',wiki:'Wiki',wiki_d:'Lore, rules and every card',
 como:'How to play',como_d:'Rules in a minute',ajustes_d:'Sound, speed and effects',pronto:'Coming soon',editor:'Game editor',cerrar:'Sign out',
 invitado:'Guest',invitado_d:'You play against the AI without an account',entrar_google:'Sign in with Google',campana:'Your campaign',victorias:'Wins',derrotas:'Losses',efectividad:'Win rate',
 novedades_t:'News from the front',
