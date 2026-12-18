@@ -1,5 +1,5 @@
 /* ================= AUDIO ================= */
-const SET={music:true,sfx:true,mv:.7,sv:1,vel:1,fx:true,shake:true,conf:false,tips:true};
+const SET={music:true,sfx:true,mv:.7,sv:1,vel:1,fx:true,shake:true,conf:false,tips:true,lang:'es'};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('tdn-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('tdn-set',JSON.stringify(SET))}catch(e){}};
 const A={ac:null};

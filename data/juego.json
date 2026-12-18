@@ -1,5 +1,10 @@
 {
- "version": 1,
+ "version": 2,
+ "idiomas": [
+  "es",
+  "es_rio",
+  "en"
+ ],
  "facciones": {
   "A": {
    "nombre": "Nueva Antioquía",
@@ -1118,6 +1123,83 @@
    "f3": 2,
    "f4": 2,
    "f5": 2
+  }
+ },
+ "reglas": {
+  "vida_bastion": 20,
+  "vida_bastion_dificil": 25,
+  "vida_bastion_max": 99,
+  "suministro_max": 10,
+  "suministro_tope": 12,
+  "suministro_techo": 15,
+  "mano_inicial": 4,
+  "mano_inicial_ia": 5,
+  "mano_inicial_ia_dificil": 6,
+  "mano_max": 9,
+  "retaguardia_max": 4,
+  "primera_linea_max": 5,
+  "fatiga": true,
+  "mazo_min": 30,
+  "mazo_max": 40,
+  "copias_max": 3
+ },
+ "textos": {
+  "es": {
+   "titulo": "Tierra de Nadie",
+   "lema": "Ocho siglos de cruzada, atascados en el barro.",
+   "novedades_t": "Novedades del frente",
+   "novedades": "<li><b>Peregrinos de la Trinchera:</b> la quinta facción. Sus mártires fortalecen a los de al lado.</li><li><b>Arrastra y suelta</b> las cartas donde quieras, con vista previa.</li><li><b>Guardia</b> ahora protege solo lo que tiene al lado.</li><li>Cartas de <b>economía</b> en todas las facciones.</li><li>El juego ahora está en <b>varios idiomas</b>.</li>"
+  },
+  "es_rio": {
+   "titulo": "Tierra de Nadie",
+   "lema": "Ocho siglos de cruzada, atascados en el barro.",
+   "novedades_t": "Novedades del frente",
+   "novedades": "<li><b>Peregrinos de la Trinchera:</b> la quinta facción. Sus mártires fortalecen a los de al lado.</li><li><b>Arrastrá y soltá</b> las cartas donde quieras, con vista previa.</li><li><b>Guardia</b> ahora protege solo lo que tiene al lado.</li><li>Cartas de <b>economía</b> en todas las facciones.</li>"
+  },
+  "en": {
+   "titulo": "Tierra de Nadie",
+   "lema": "Eight centuries of crusade, stuck in the mud.",
+   "novedades_t": "News from the front",
+   "novedades": "<li><b>Pilgrims of the Trench:</b> the fifth faction. Their martyrs empower the units beside them.</li><li><b>Drag and drop</b> cards wherever you want, with a preview.</li><li><b>Guard</b> now only protects what is right next to it.</li><li><b>Economy</b> cards in every faction.</li><li>The game now comes in <b>several languages</b>.</li>"
+  }
+ },
+ "tema": {
+  "oro": "#dcb050",
+  "sangre": "#c01a1f",
+  "fondo": "#0b0907",
+  "texto": "#ecdfc3",
+  "fuente_titulo": "UnifrakturCook",
+  "fuente_texto": "Alegreya Sans",
+  "fondo_tablero": "art/bg.webp",
+  "fondo_menu": "art/title.webp"
+ },
+ "imagenes": {},
+ "layout": {
+  "inicio": {
+   "izquierda": [
+    "titulo",
+    "menu"
+   ],
+   "derecha": [
+    "perfil",
+    "campana",
+    "novedades"
+   ],
+   "ocultos": []
+  },
+  "juego": {
+   "izquierda": [
+    "turno",
+    "frente",
+    "fuerza",
+    "resumenes",
+    "consejo"
+   ],
+   "derecha": [
+    "vista",
+    "parte"
+   ],
+   "ocultos": []
   }
  }
 }

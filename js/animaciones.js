@@ -35,7 +35,7 @@ async function attackSeq(uid,t){
     const[ax,ay]=ctr(aE),[tx,ty]=ctr(tE);
     if(d.t==='art'){
       burst(ax,ay,'muzzle');sfx(raf?'mg':'whistle');
-      if(raf){for(let i=0;i<5;i++){bolt(ax,ay,tx+R(-15,15),ty+R(-15,15),'#ffd070');await sleep(70)}}
+      if(raf){for(let i=0;i<5;i++){bolt(ax,ay,tx+rnd(-15,15),ty+rnd(-15,15),'#ffd070');await sleep(70)}}
       else{
         const s=document.createElement('div');s.className='shell';Object.assign(s.style,{position:'fixed',width:'16px',height:'16px',borderRadius:'50%',background:'radial-gradient(#fff6c8,#ffb020 50%,#ff400000 70%)',boxShadow:'0 0 22px #ffb020',zIndex:46,pointerEvents:'none'});document.body.appendChild(s);
         const peak=Math.min(ay,ty)-120;
@@ -100,12 +100,9 @@ async function moveSeq(uid,pos){
 function banner(txt,c){const b=document.getElementById('banner');b.firstChild.textContent=txt;b.style.setProperty('--bc',c);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 async function startTurn(pl){
   G.turn=pl;if(pl===0)G.round++;
-  const P=G.p[pl];if(P.mk<10)P.mk++;P.k=P.mk;draw(pl,true);
-  unitsOf(pl).forEach(u=>{u.used=0;u.sick=false});
-  unitsOf(pl).forEach(u=>{if(DEF[u.id].turn==='healAdj')neighbors(u).forEach(v=>{if(v.h<v.mh){v.h=Math.min(v.mh,v.h+2);fx('u'+v.uid,'+2','g')}})});
-  let pla=false;unitsOf(pl).forEach(u=>{if(u.inf){u.h-=1;fx('u'+u.uid,-1);fx('u'+u.uid,'','p');pla=true}});
+  const pla=upkeep(pl);
   G.busy=pl===1;render();
-  banner(pl===0?'Tu turno':'Turno enemigo',pl===0?F[G.p[0].f].c:F[G.p[1].f].c);
+  banner(pl===0?TX('turno_propio'):TX('turno_enemigo'),pl===0?F[G.p[0].f].c:F[G.p[1].f].c);
   sfx(pl===0?'bell':'horn');if(pl===0)setTimeout(()=>sfx('draw'),450);
   if(pla){await sleep(550);sfx('plague');await settle()}
   else check();
@@ -119,6 +116,6 @@ async function endTurn(){
 async function endGame(){
   if(G.ended)return;G.ended=true;G.busy=true;
   try{const r=JSON.parse(localStorage.getItem('tdn-rec')||'{}');r[G.over==='win'?'w':'l']=(r[G.over==='win'?'w':'l']||0)+1;localStorage.setItem('tdn-rec',JSON.stringify(r))}catch(e){}
-  const e=el('hq'+(G.over==='win'?1:0));if(e){const[x,y]=ctr(e);for(let i=0;i<4;i++){burst(x+R(-40,40),y+R(-40,40),'boom',1.3);sfx('hq');shake();await sleep(260)}}
+  const e=el('hq'+(G.over==='win'?1:0));if(e){const[x,y]=ctr(e);for(let i=0;i<4;i++){burst(x+rnd(-40,40),y+rnd(-40,40),'boom',1.3);sfx('hq');shake();await sleep(260)}}
   await sleep(500);sfx(G.over==='win'?'win':'lose');render();
 }

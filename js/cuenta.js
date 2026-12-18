@@ -19,7 +19,7 @@ async function iniciarCuenta(){
   if(location.search.includes('code=')||location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
 }
 async function entrar(){
-  if(!ACC.sb){toast('No se pudo conectar con el servidor. Probá recargar.');return}
+  if(!ACC.sb){toast(TX('t_noserv'));return}
   await ACC.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 }
 async function salir(){if(ACC.sb)await ACC.sb.auth.signOut();ACC.user=null;ACC.perfil=null;if(MN.scr==='taller')MN.scr='home';render()}

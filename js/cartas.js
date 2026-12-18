@@ -111,3 +111,33 @@ G:{g1:3,g2:3,g3:3,g4:2,g5:1,g6:2,g7:1,g8:2,g9:2,g10:2,r1:2,r2:3,r3:2,r4:2,e7:2,e
 P:{pe1:3,pe2:3,pe3:2,pe4:2,pe5:2,pe6:2,pe7:2,pe8:2,pe9:1,pe10:1,pe11:2,pe12:2,f1:2,f2:2,f3:2,f4:2,f5:2}};
 const DIFF=[['Recluta','La IA se equivoca seguido.'],['Veterano','Una IA que sabe lo que hace.'],['Santo de hierro','La IA arranca con bastión 25 y una carta más.']];
 const ICO={guardia:'<path d="M6 1l5 2v4c0 3-2 4-5 5-3-1-5-2-5-5V3z"/>',asalto:'<path d="M7 0L2 7h3l-1 5 5-7H6z"/>',sigilo:'<path d="M0 6q6-6 12 0q-6 6-12 0zm6-2a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"/>',rafaga:'<path d="M1 2l4 4-4 4zm5 0l4 4-4 4z"/>',plaga:'<path d="M6 0q5 6 5 8a5 4 0 0 1-10 0q0-2 5-8z"/>'};
+
+for(const k in DEF)DEF[k].id=k;
+/* ================= DISEÑO (lo que edita el Estudio) ================= */
+const R_DEF={vida_bastion:20,vida_bastion_dificil:25,vida_bastion_max:99,suministro_max:10,suministro_tope:12,suministro_techo:15,
+  mano_inicial:4,mano_inicial_ia:5,mano_inicial_ia_dificil:6,mano_max:9,retaguardia_max:4,primera_linea_max:5,fatiga:true,
+  mazo_min:30,mazo_max:40,copias_max:3};
+const R={...R_DEF};
+const TEXTOS={}; // {idioma:{clave:texto}} — ver js/idiomas.js
+const TEMA_DEF={oro:'#dcb050',sangre:'#c01a1f',fondo:'#0b0907',texto:'#ecdfc3',fuente_titulo:'UnifrakturCook',fuente_texto:'Alegreya Sans',fondo_tablero:'art/bg.webp',fondo_menu:'art/title.webp'};
+const TEMA={...TEMA_DEF};
+const LAYOUT_DEF={inicio:{izquierda:['titulo','menu'],derecha:['perfil','campana','novedades'],ocultos:[]},
+  juego:{izquierda:['turno','frente','fuerza','resumenes','consejo'],derecha:['vista','parte'],ocultos:[]}};
+let LAYOUT=JSON.parse(JSON.stringify(LAYOUT_DEF));
+function applyTema(){
+  if(typeof document==='undefined'||!document.documentElement||!document.documentElement.style)return;
+  const s=document.documentElement.style,set=(k,v)=>{if(v)s.setProperty(k,v)};
+  set('--t-oro',TEMA.oro);set('--t-sangre',TEMA.sangre);set('--t-fondo',TEMA.fondo);set('--t-texto',TEMA.texto);
+  if(TEMA.fuente_titulo)set('--t-fuente-titulo',`'${TEMA.fuente_titulo}', serif`);
+  if(TEMA.fuente_texto)set('--t-fuente-texto',`'${TEMA.fuente_texto}', serif`);
+  const u=x=>{if(!x)return'';let h=x;try{if(!/^(https?:|\/|data:)/.test(x))h=new URL(x,document.baseURI).href}catch(e){}return`url(${h})`};
+  set('--t-fondo-tablero',u(TEMA.fondo_tablero));set('--t-fondo-menu',u(TEMA.fondo_menu));
+}
+/* Ordena bloques según una zona del layout: devuelve [izq, der] con el HTML de cada bloque, sin los ocultos */
+function zonas(pantalla,bloques){
+  const L=LAYOUT[pantalla]||LAYOUT_DEF[pantalla],D=LAYOUT_DEF[pantalla],oc=new Set(L.ocultos||[]);
+  const izq=(L.izquierda||[]).filter(b=>bloques[b]!=null&&!oc.has(b)),der=(L.derecha||[]).filter(b=>bloques[b]!=null&&!oc.has(b)&&!izq.includes(b));
+  // bloques que no figuran en ninguna zona (p. ej. nuevos) vuelven a su zona por defecto
+  for(const b of Object.keys(bloques))if(!oc.has(b)&&!izq.includes(b)&&!der.includes(b))(D.derecha.includes(b)?der:izq).push(b);
+  return[izq.map(b=>bloques[b]).join(''),der.map(b=>bloques[b]).join('')];
+}

@@ -31,9 +31,9 @@ root.addEventListener('pointerdown',e=>{
 });
 function showPrev(uid,t,x,y){let p=document.getElementById('prev');const w=where(uid);if(!t||!w){if(p)p.remove();return}
   const s=w.u,art=DEF[s.id].t==='art';let h;
-  if(t.dataset.hq!=null)h=`<b>${s.a} de daño al bastión</b>`;
+  if(t.dataset.hq!=null)h=`<b>${TX('prev_bastion',{n:s.a})}</b>`;
   else{const tv=where(+t.dataset.uid);if(!tv)return;const v=tv.u,dm=Math.max(0,s.a-v.ar),r=art?0:Math.max(0,v.a-s.ar);
-    h=`<b>Hacés ${dm}</b>${dm>=v.h?' · cae':''}<br>${art?'Sin respuesta':`Recibís ${r}${r>=s.h?' · caés':''}`}`}
+    h=`<b>${TX('prev_haces',{n:dm})}</b>${dm>=v.h?' · '+TX('prev_cae'):''}<br>${art?TX('prev_sinresp'):TX('prev_recibis',{n:r})+(r>=s.h?' · '+TX('prev_caes'):'')}`}
   if(!p){p=document.createElement('div');p.id='prev';document.body.appendChild(p)}
   p.innerHTML=h;p.style.left=Math.min(innerWidth-190,x+20)+'px';p.style.top=y+20+'px'}
 function aim(uid,x,y){const e=el('u'+uid);if(!e){FX.arrow=null;return}const[ox,oy]=ctr(e),hit=document.elementFromPoint(x,y),t=hit&&hit.closest?hit.closest('.tgt'):null;

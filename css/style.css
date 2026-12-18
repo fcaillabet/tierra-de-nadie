@@ -1,8 +1,8 @@
-:root{color-scheme:dark;--bone:#ecdfc3;--dim:#a99878;--line:#5a4630;--blood:#c01a1f;--gold:#dcb050;--ch:min(15.5vh,188px,21vw);--cw:calc(var(--ch)*.72);--hh:min(24vh,250px,36vw);--hw:calc(var(--hh)*.72);
+:root{color-scheme:dark;--bone:var(--t-texto,#ecdfc3);--dim:#a99878;--line:#5a4630;--blood:var(--t-sangre,#c01a1f);--gold:var(--t-oro,#dcb050);--ch:min(15.5vh,188px,21vw);--cw:calc(var(--ch)*.72);--hh:min(24vh,250px,36vw);--hw:calc(var(--hh)*.72);
 --iron:url(../art/UI_2.webp);--parch:url(../art/UI_1.webp);--wood:url(../art/UI_3.webp);--stone:url(../art/UI_5.webp);--leather:url(../art/UI_6.webp);--brass:url(../art/UI_7.webp);--cloth:url(../art/UI_8.webp);--back:url(../art/UI_9.webp)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0b0907;color:var(--bone);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
-h1,h2,h3{font-family:"UnifrakturCook",serif;font-weight:700;line-height:1.05;margin:0}
+html,body{margin:0;height:100%;background:var(--t-fondo,#0b0907);color:var(--bone);font:16px/1.4 var(--t-fuente-texto,"Alegreya Sans"),system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:var(--t-fuente-titulo,"UnifrakturCook"),serif;font-weight:700;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--rw,3px);background:var(--brass) center/180px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;filter:brightness(1.05)}
@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media(max-width:1350px){#root{grid-template-columns:minmax(0,1fr) 280px}#rail{display:none!important}}
 @media(max-width:1000px){#root{grid-template-columns:minmax(0,1fr)}#side{display:none!important}}
 #board{position:relative;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto calc(var(--hh)*.66);
-background:radial-gradient(ellipse at 50% 50%,#0000 40%,#000a 100%),url(../art/bg.webp) center/cover #1a140e}
+background:radial-gradient(ellipse at 50% 50%,#0000 40%,#000a 100%),var(--t-fondo-tablero,url(../art/bg.webp)) center/cover #1a140e}
 #board.qk{animation:qk .45s}
 @keyframes qk{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
 .lane{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:min(1.1vh,12px);padding:6px 12px}
@@ -301,7 +301,7 @@ clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linea
 .srow.tg input:focus-visible+i{outline:3px solid var(--gold);outline-offset:2px}
 
 /* ===== Menú principal por pantallas ===== */
-.menu{background:linear-gradient(90deg,#000d 0,#000a 34%,#0000 62%),linear-gradient(#0000 55%,#000c),url(../art/title.webp) center/cover #0b0907}
+.menu{background:linear-gradient(90deg,#000d 0,#000a 34%,#0000 62%),linear-gradient(#0000 55%,#000c),var(--t-fondo-menu,url(../art/title.webp)) center/cover #0b0907}
 .menu.s-modo,.menu.s-ia{background:linear-gradient(#000b,#000d),url(../art/title.webp) center/cover #0b0907}
 .home{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:4vw;padding:clamp(20px,5vh,56px) clamp(20px,5vw,72px) 2vh;min-height:0}
 .hl{display:flex;flex-direction:column;justify-content:center;min-height:0}
@@ -385,3 +385,12 @@ clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);background:linea
 .tdl dt{color:var(--dim)}.tdl dd{margin:0}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
 .tuso{position:relative;font:800 13px "Alegreya Sans";color:var(--dim);padding:0 0 6px}.tuso i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+
+/* ===== Diseño: idioma y bloques movibles ===== */
+.srow.sel{grid-template-columns:1fr auto}
+.srow select{font:inherit;font-weight:800;color:var(--bone);background:#2a2016;border:2px solid var(--line);padding:6px 10px;clip-path:var(--cham);cursor:pointer}
+.srow select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#side>.blq:not(.pv):not(.lg){padding:12px 14px 0}
+#rail>.blq.pv{padding:0;border:0}#rail>.blq.lg{padding:0;flex:1}
+.hr>.b-titulo h1{font-size:min(54px,6vh)}
+.b-resumenes{display:flex;flex-direction:column;gap:1.4vh}
